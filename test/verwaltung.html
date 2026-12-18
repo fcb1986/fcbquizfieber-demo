@@ -253,8 +253,8 @@ $('new').onclick=()=>{if(!busy&&guard())openRound(null)};
 $('reload').onclick=async()=>{if(busy||!guard())return;setBusy(true);try{const current=edit?.id;await refresh();openRound(rows.find(r=>r.id===current)||rows[0]||null)}catch(e){showStatus($('saveStatus'),e.message,'error')}finally{setBusy(false)}};
 $('count').onchange=()=>{const count=Number($('count').value),tie=questions[questions.length-1],regular=questions.slice(0,-1);if(count<regular.length&&regular.slice(count).some(q=>q.file||q.image_path||q.answer||q.note)&&!confirm('Die letzte reguläre Frage wird entfernt. Fortfahren?')){$('count').value=String(regular.length);return}while(regular.length<count)regular.push(newQ());questions=[...regular.slice(0,count),tie];markDirty();renderQuestions()};
 ['number','theme','date','time'].forEach(id=>$(id).oninput=markDirty);$('editForm').onsubmit=e=>e.preventDefault();$('draft').onclick=()=>save('draft');$('ready').onclick=()=>save('ready');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-})();
 initLogin();
+})();
 </script></body></html>
 
 
