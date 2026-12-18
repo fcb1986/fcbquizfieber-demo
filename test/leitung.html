@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>FCBQuizFieber · Live-Test</title>
+<style>
+:root{color-scheme:dark;--red:#d20b32;--red2:#a90025;--panel:#1b1b20;--line:#39393f;--muted:#b4b1bb;--green:#76d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#390b19 0,transparent 46%),#111114;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f4f6;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:20px 14px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}.brand{border-left:6px solid var(--red);padding-left:12px}.brand strong{display:block;font-size:clamp(23px,5vw,32px);letter-spacing:-.9px;line-height:1.15}.brand small{display:block;letter-spacing:1.4px;color:var(--muted);font-size:11px;margin-top:5px;text-transform:uppercase}.panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);margin-bottom:16px;box-shadow:0 12px 30px #0002}
+.testnote{background:#332818;border:1px solid #6d5835;color:#f3e5c7;font-size:14px;padding:12px 14px;border-radius:12px;margin-bottom:16px}.eyebrow{font-size:12px;color:#ff8aa0;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(24px,6vw,36px);line-height:1.15;margin:7px 0 10px}h2{font-size:21px;margin-bottom:10px}p{line-height:1.5}.muted{color:var(--muted);font-size:14px}label{display:block;margin:16px 0 6px;font-size:14px;font-weight:700}
+input,select,button{font:inherit}input,select{width:100%;background:#121215;border:1px solid #4d4b53;border-radius:10px;padding:13px;color:white;min-height:48px}button{border:1px solid transparent;border-radius:11px;background:var(--red);color:white;min-height:48px;padding:12px 16px;font-weight:800;cursor:pointer}button:hover{background:#e11b40}button:disabled{opacity:.48;cursor:default}button.secondary{background:#25252b;border-color:#494950}button.small{font-size:13px;min-height:40px;padding:8px 12px}.full{width:100%;margin-top:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{min-height:20px;margin-top:10px;font-size:14px;color:#ffb1bc;overflow-wrap:anywhere}.status.ok{color:var(--green)}.code{font:800 clamp(18px,5vw,28px)/1.4 ui-monospace,monospace;letter-spacing:1px;overflow-wrap:anywhere}.clock{font-size:clamp(42px,11vw,68px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1}.clock.danger{color:#ff677f}.clockrow{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}.progress{height:6px;border-radius:9px;overflow:hidden;background:#32323a;margin-bottom:18px}.progress>div{height:100%;background:var(--red);width:100%;transition:width .18s linear}.questionimg{width:100%;display:block;max-height:52vh;object-fit:contain;background:#101014;border:1px solid var(--line);border-radius:12px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 6px}.choices button{font-size:26px;min-height:68px;background:#28282e;border:2px solid #47474f}.choices button.selected{background:#5b1021;border-color:#ff4263}.choices button.locked{background:#16372a;border-color:var(--green);opacity:1}.choicehint{text-align:center;margin:10px 0;color:var(--muted);font-size:13px}.waiting{padding:24px 4px;text-align:center}.countlarge{font:850 60px/1 system-ui;margin:18px 0;color:#fff}.list{padding:0;margin:8px 0;list-style:none}.list li,.scoreline{padding:11px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #33333a;overflow-wrap:anywhere}.rank{color:#ff8da2;min-width:30px;font-weight:800}.points{font-weight:850;white-space:nowrap;margin-left:auto}.scoreline:last-child,.list li:last-child{border:0}.tag{font-weight:700;color:var(--green);font-size:13px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #39393f}th{color:var(--muted);font-weight:600}.success{color:var(--green)}.wrong{color:#ff91a4}.solution{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.solution:last-child{border:0}footer{text-align:center;font-size:12px;color:var(--muted)}[hidden]{display:none!important}a{color:#ff9caf;overflow-wrap:anywhere}@media(min-width:650px){main{padding:24px}.panel{padding:24px}}
+</style></head>
+<body><main>
+<nav style="padding:12px;background:#381321;text-align:center;color:#ffda8b;font-weight:bold">ANMELDETEST · <a style="color:white;text-decoration:underline" href="verwaltung.html">Zur Quizverwaltung →</a></nav><header><div class="brand"><strong>FCBQuizFieber</strong><small>Staffel 3 · Live-Test</small></div><button id="leave" class="secondary small" hidden>Abmelden</button></header>
+<div class="testnote">🧪 Testrunde 999 – keine echte Quizrunde. Keine Auswirkungen auf die laufende Staffel.</div>
+<section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><label style="display:flex;align-items:center;gap:12px;margin:16px 0;color:white"><input style="width:22px;height:22px;min-height:0;flex:none;accent-color:#db143b" type="checkbox" autocomplete="off" id="remember">Angemeldet bleiben</label><small style="display:block;margin-bottom:16px">Nur auf eigenen Geräten. Gilt für beide Testzugänge in diesem Browser.</small><button class="full" id="loginBtn">Anmelden</button></form></section>
+<section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button></section>
+<section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><label>Einladungscode</label><div class="code" id="roomCode"></div><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
+<section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Antwortprotokoll</h2><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
+<section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted">Du brauchst keine App und kein Konto. Namen eingeben, beitreten und auf den Start warten.</p><form id="joinForm"><label for="code">Einladungscode</label><input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" required><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><button id="joinBtn" class="full">Arena betreten</button></form></section>
+<section id="waiting" class="panel waiting" hidden><div class="eyebrow" id="waitLabel">Arena geöffnet</div><h1 id="waitTitle">Es geht gleich los!</h1><div id="waitClock" class="countlarge" hidden></div><p id="waitText" class="muted"></p></section>
+<section id="questionPanel" class="panel" hidden><div class="clockrow"><div><div class="eyebrow" id="questionNumber">Frage 1</div><p class="muted">A, B oder C</p></div><div id="playerClock" class="clock">00:30</div></div><div class="progress"><div id="bar"></div></div><img id="questionImage" class="questionimg" alt="Original-Fragenbild der Testrunde" hidden><div id="imageLoading" class="muted" style="padding:18px;text-align:center">Fragenbild wird geladen …</div><div class="choices" id="choices"><button type="button" data-choice="A" aria-pressed="false">A</button><button type="button" data-choice="B" aria-pressed="false">B</button><button type="button" data-choice="C" aria-pressed="false">C</button></div><button id="submit" class="full" disabled>Antwort verbindlich abgeben</button><p class="choicehint" id="choiceHint">Erst auswählen, dann bestätigen. Die erste Abgabe zählt.</p></section>
+<section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
+<div id="status" class="status" role="status" aria-live="polite"></div><footer>❤️🤍 FCBQuizFieber · MIA SAN MIA</footer>
+</main><script>
+"use strict";
+const API="https://tatmeufzskyfwvdvtpym.supabase.co", KEY="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr";
+const endpoint=API+"/functions/v1/quiz3-live-test";
+const $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search), isAdmin=true;
+let jwt="", adminId="", playerToken="", state=null, selected="", knownQuestion=null, submission=null, clockBase=0, clockStamp=0, busy=false, polling=false, errorCount=0, imageGeneration=0, revision=0;
+const storage={get(k){try{return localStorage.getItem(k)||""}catch{return""}},set(k,v){try{localStorage.setItem(k,v)}catch{}},remove(k){try{localStorage.removeItem(k)}catch{}}};
+const roomKey="fcbquiz3-live-test-admin", playerKey=code=>"fcbquiz3-live-test-player:"+code;
+const show=(id,v)=>$(id).hidden=!v;
+function message(t="",ok=false){$("status").textContent=t;$("status").className="status"+(ok?" ok":"")}
+async function call(action,data={}){
+ const headers={"Content-Type":"application/json"};if(action.startsWith("admin_")&&jwt)headers.Authorization="Bearer "+await access();
+ const r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({action,...data}),cache:"no-store"});
+ let v;try{v=await r.json()}catch{throw Error("Server nicht erreichbar. Bitte erneut versuchen.")}
+ if(!r.ok){const e=Error(v.error||"Anfrage fehlgeschlagen.");e.status=r.status;throw e}return v;
+}
+async function run(fn){if(busy)return;revision++;busy=true;message();try{await fn();errorCount=0}catch(e){message(e.message);if(e.status===401&&isAdmin){jwt="";adminId="";state=null;forget().finally(displayAdminLogin)}}finally{busy=false;renderButtons()}}
+function displayAdminLogin(){show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
+function adminHome(){show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
+function playerJoin(){show("join",true);show("waiting",false);show("questionPanel",false);show("endPanel",false);show("leave",!!playerToken)}
+function setState(v){state=v;clockBase=v.server_now;clockStamp=performance.now();if(isAdmin)renderAdmin();else renderPlayer();tick()}
+function countdown(){return state?.deadline?Math.max(0,Math.ceil((state.deadline-clockBase-(performance.now()-clockStamp))/1000)):0}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function tick(){
+ if(!state)return;const n=countdown(),text=fmt(n);
+ $("playerClock").textContent=text;$("adminClock").textContent=text;$("waitClock").textContent=state.phase==="countdown"?String(n):text;
+ $("playerClock").classList.toggle("danger",n<=10);$("bar").style.width=Math.min(100,n/(state.question_seconds||30)*100)+"%";renderButtons();
+}
+function renderButtons(){
+ $("loginBtn").disabled=busy;$("joinBtn").disabled=busy;$("create").disabled=busy;$("resume").disabled=busy;
+ $("start").disabled=busy||state?.phase!=="lobby"||!state?.players?.length;
+ $("stop").disabled=busy;
+ const allowed=!busy&&state?.phase==="question"&&countdown()>0&&!submission&&knownQuestion===state.question&&!$("questionImage").hidden;
+ document.querySelectorAll("[data-choice]").forEach(b=>b.disabled=!allowed);
+ $("submit").disabled=!allowed||!selected;
+}
+function linkFor(code){const url=new URL("https://fcb1986.github.io/fcbquizfieber-demo/FCBQuizFieber_LiveTest.html");url.searchParams.set("code",code);return url.href}
+function ranking(root,totals){
+ root.replaceChildren();if(!totals?.length){const p=document.createElement("p");p.className="muted";p.textContent="Noch keine Mitspieler.";root.append(p);return}
+ let prev=null,rank=0;
+ totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=rank+".";const name=document.createElement("span");name.textContent=v.name;const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
+}
+function renderAdmin(){
+ show("adminHome",false);show("room",true);show("adminResults",true);
+ const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in Kürze",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
+ $("adminPhase").textContent=labels[state.phase];$("roomTiming").textContent=state.regular_count+" Testfragen · "+state.question_seconds+" Sek. / "+state.pause_seconds+" Sek. Pause";
+ $("roomCode").textContent=state.code;$("openPlayer").href=linkFor(state.code);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
+ show("adminClockBox",!!state.deadline);show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
+ ranking($("adminRanking"),state.totals);
+ const log=$("log");log.replaceChildren();
+ for(const a of state.answers||[]){const tr=document.createElement("tr");const time=new Date(a.received_at).toLocaleTimeString("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:3});for(const val of [a.question_index,a.name,a.choice,time,a.points]){const td=document.createElement("td");td.textContent=val;tr.append(td)}tr.children[2].className=a.correct?"success":"wrong";log.append(tr)}
+}
+function drawChoices(){document.querySelectorAll("[data-choice]").forEach(b=>{const sel=(submission?.choice||selected)===b.dataset.choice;b.classList.toggle("selected",sel&&!submission);b.classList.toggle("locked",sel&&!!submission);b.setAttribute("aria-pressed",String(sel))});
+ $("submit").textContent=submission?"✓ Antwort gespeichert":"Antwort verbindlich abgeben";
+ $("choiceHint").textContent=submission?"Deine erste Antwort ("+submission.choice+") zählt.":countdown()===0?"Antwortzeit abgelaufen.":"Erst auswählen, dann bestätigen. Die erste Abgabe zählt.";
+}
+function renderPlayer(){
+ show("join",false);show("leave",true);show("waiting",!["question","finished"].includes(state.phase));show("questionPanel",state.phase==="question");show("endPanel",state.phase==="finished");
+ if(state.phase==="question"){
+ $("questionNumber").textContent="Frage "+state.question+" / "+state.regular_count;
+ if(knownQuestion!==state.question&&!state.image_url){show("questionImage",false);show("imageLoading",true);selected="";submission=null}
+ if(state.image_url&&knownQuestion!==state.question){
+  const g=++imageGeneration,q=state.question;selected="";submission=null;knownQuestion=q;show("questionImage",false);show("imageLoading",true);
+  $("questionImage").onload=()=>{if(g===imageGeneration&&state?.phase==="question"&&state.question===q){show("imageLoading",false);show("questionImage",true);renderButtons()}};
+  $("questionImage").onerror=()=>{if(g===imageGeneration){knownQuestion=null;show("questionImage",false);show("imageLoading",true)}};
+  $("questionImage").src=state.image_url;
+ }
+ if(state.submission)submission=state.submission;drawChoices();
+ }else{
+ knownQuestion=null;selected="";submission=null;imageGeneration++;show("questionImage",false);$("questionImage").removeAttribute("src");
+ if(state.phase==="finished"){
+ ranking($("playerRanking"),state.totals);
+ const tied=state.totals?.length>=2&&state.totals[0].points===state.totals[1].points;
+ $("tieNote").textContent=tied?"Gleichstand – die Stichfrage folgt in einer späteren Testversion.":"";
+ $("solutions").replaceChildren();for(const q of state.solutions||[]){const div=document.createElement("div");div.className="solution";const bold=document.createElement("strong");bold.textContent="Frage "+q.question+": "+q.answer;div.append(bold);if(q.note){const p=document.createElement("p");p.className="muted";p.textContent=q.note;div.append(p)}$("solutions").append(div)}
+ }else{
+ const data={lobby:["Arena geöffnet","Es geht gleich los!","Hallo "+state.name+"! "+(state.player_count||0)+" Mitspieler sind dabei. Der Quizmaster startet den Test."],countdown:["Anpfiff","Bereit machen!","Die erste Frage erscheint automatisch."],pause:["Kurze Pause","Tief durchatmen!","Die nächste Frage erscheint automatisch."],stopped:["Test beendet","Danke fürs Mitmachen!","Der Quizmaster hat den Test beendet."]}[state.phase];
+ $("waitLabel").textContent=data[0];$("waitTitle").textContent=data[1];$("waitText").textContent=data[2];show("waitClock",!!state.deadline);
+ }
+ }
+}
+async function poll(){
+ if(busy||polling||(!isAdmin&&!playerToken)||(isAdmin&&(!jwt||!adminId)))return;
+ if(state&&["finished","stopped"].includes(state.phase))return;
+ polling=true;const snapshot=revision;try{const v=isAdmin?await call("admin_state",{id:adminId}):await call("player_state",{token:playerToken,known_question:knownQuestion});if(snapshot!==revision||busy)return;setState(v);if(errorCount)message();errorCount=0}
+ catch(e){if(snapshot!==revision||busy)return;errorCount++;message(e.message);if(e.status===401){if(isAdmin){jwt="";adminId="";state=null;forget().finally(displayAdminLogin)}else{storage.remove(playerKey($("code").value));playerToken="";state=null;playerJoin()}}}
+ finally{polling=false;renderButtons()}
+}
+
+// Separate test session, shared only by the two admin views.
+const storageKey='fcb3:admin:test:v1';
+let current=null, persistent=false, restoring=false;
+const memoryLock=fn=>navigator.locks?navigator.locks.request(storageKey,fn):fn();
+function readStored(){
+ const raw=localStorage.getItem(storageKey);
+ if(!raw)return null;
+ try{const x=JSON.parse(raw);if(x.id&&x.refresh&&x.access&&x.exp)return x}catch{}
+ localStorage.removeItem(storageKey);return null;
+}
+function resetView(){
+ current=null;persistent=false;
+ if(typeof dirty!=='undefined')dirty=false;
+ document.body.replaceChildren();location.reload();
+}
+function changed(){if(persistent&&readStored()?.id!==current?.id)resetView()}
+window.addEventListener('storage',e=>{if(e.key===storageKey||!e.key)changed()});
+window.addEventListener('pageshow',changed);
+async function authenticate(kind,body,id=crypto.randomUUID()){
+ const r=await fetch(API+'/auth/v1/token?grant_type='+kind,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw Object.assign(Error(kind==='password'?'Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.':'Sitzung konnte nicht erneuert werden. Bitte erneut anmelden.'),{invalid:[400,401,403].includes(r.status)});
+ const v=await r.json();
+ if(!v.access_token||!v.refresh_token)throw Error('Anmeldung unvollständig.');
+ return {id,access:v.access_token,refresh:v.refresh_token,exp:Date.now()+1000*(v.expires_in||3600)};
+}
+async function access(){
+ return memoryLock(async()=>{
+ let x=persistent?readStored():current;
+ if(!x||x.id!==current?.id)throw Error('Bitte neu anmelden.');
+ if(x.exp<Date.now()+60000){
+ try{x=await authenticate('refresh_token',{refresh_token:x.refresh},x.id)}
+ catch(e){if(e.invalid&&persistent&&readStored()?.id===x.id){localStorage.removeItem(storageKey);resetView()}throw e}
+ if(persistent){if(readStored()?.id!==x.id)throw Error('Bitte neu anmelden.');localStorage.setItem(storageKey,JSON.stringify(x))}
+ }
+ current=x;return x.access;
+ });
+}
+async function forget(){
+ const id=current?.id;
+ let old=current;
+ await memoryLock(()=>{
+ if(persistent){const x=readStored();if(x?.id===id){old=x;localStorage.removeItem(storageKey)}}
+ persistent=false;current=null;
+ });
+ if(old)try{await fetch(API+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+old.access},signal:AbortSignal.timeout(5000)})}catch{}
+}
+async function signIn(saved){
+ if(restoring||current)return;
+ restoring=true;lockLogin(true);
+ const remember=saved||$('remember').checked;
+ try{
+ notifyLogin(saved?'Anmeldung wird geprüft …':'Anmeldung läuft …');
+ if(saved){current=saved;persistent=true}
+ else{
+ const credentials={email:$('email').value.trim(),password:$('password').value};
+ $('password').value='';
+ current=await authenticate('password',credentials);
+ }
+ const name=await authorize(await access());
+ if(remember&&!saved){
+ try{await memoryLock(()=>{localStorage.setItem(storageKey,JSON.stringify(current));persistent=true})}
+ catch{alert('Dieser Browser blockiert das Speichern. Du bleibst nur in diesem Fenster angemeldet.')}
+ }
+ if(persistent&&readStored()?.id!==current.id)throw Error('Anmeldung geändert.');
+ showPanel(name);notifyLogin('');
+ }catch(e){
+ clearAccess();
+ if(!saved||e.denied)await forget();
+ current=null;persistent=false;
+ notifyLogin(e.message||'Bitte erneut anmelden.');
+ }finally{restoring=false;lockLogin(false)}
+}
+function initLogin(){
+ $('loginForm').onsubmit=e=>{e.preventDefault();signIn(null)};
+ try{const s=readStored();if(s)signIn(s)}catch{$('remember').disabled=true;notifyLogin('Speichern ist hier nicht verfügbar.')}
+}
+
+function lockLogin(v){$('loginBtn').disabled=v}
+function notifyLogin(t){message(t)}
+function clearAccess(){jwt=''}
+async function authorize(t){jwt=t;try{return (await call('admin_login')).name}catch(e){e.denied=[401,403].includes(e.status);throw e}}
+function showPanel(name){$('adminName').textContent='Angemeldet als '+name;adminHome()}
+
+$("create").onclick=()=>run(async()=>{const v=await call("admin_create",{speed:$("speed").value});adminId=v.id;storage.set(roomKey,adminId);setState(v)});
+$("resume").onclick=()=>run(async()=>{const v=await call("admin_state",{id:storage.get(roomKey)});adminId=v.id;setState(v)});
+$("start").onclick=()=>run(async()=>{if(!confirm("Testrunde jetzt starten?"))return;setState(await call("admin_start",{id:adminId}))});
+$("stop").onclick=()=>run(async()=>{if(!confirm("Diesen Test wirklich beenden?"))return;setState(await call("admin_stop",{id:adminId}))});
+$("back").onclick=()=>{revision++;adminId="";state=null;adminHome()};
+$("copy").onclick=async()=>{if(!state)return;try{await navigator.clipboard.writeText(linkFor(state.code));message("Spielerlink kopiert. Du kannst ihn jetzt verschicken.",true)}catch{message("Bitte den Link über „Spieleransicht öffnen“ kopieren.")}};
+$("joinForm").onsubmit=e=>{e.preventDefault();return run(async()=>{const code=$("code").value.trim().toUpperCase();const v=await call("player_join",{code,name:$("name").value});playerToken=v.token;$("code").value=code;storage.set(playerKey(code),playerToken);try{const url=new URL(location.href);url.searchParams.set("code",code);history.replaceState(null,"",url)}catch{}setState(v)})};
+document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{if(b.disabled)return;selected=b.dataset.choice;drawChoices();renderButtons()});
+$("submit").onclick=()=>run(async()=>{if(!selected||submission||state?.phase!=="question"||countdown()===0)return;const q=state.question;const v=await call("player_answer",{token:playerToken,question:q,choice:selected});submission=v;drawChoices();message("Antwort verbindlich gespeichert.",true)});
+function exitPlayer(){if(busy)return;if(playerToken&&!confirm("Testansicht verlassen? Du kannst über den gleichen Link zurückkehren."))return;revision++;playerToken="";state=null;selected="";knownQuestion=null;submission=null;show("leave",false);playerJoin()}
+$("leave").onclick=()=>{if(busy)return;revision++;if(isAdmin){busy=true;document.body.replaceChildren();forget().finally(resetView)}else exitPlayer()};
+$("again").onclick=()=>{revision++;playerToken="";state=null;selected="";knownQuestion=null;submission=null;$("code").value="";playerJoin();message()};
+if(isAdmin)displayAdminLogin();else{$("code").value=(query.get("code")||"").toUpperCase();playerJoin();if(/^[A-F0-9]{12}$/.test($("code").value)){playerToken=storage.get(playerKey($("code").value));if(playerToken)poll()}}
+setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+if(isAdmin)initLogin();
+</script></body></html>
+

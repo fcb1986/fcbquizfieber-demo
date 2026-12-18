@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><title>FCBQuizFieber | Quizverwaltung Staffel 3</title>
+<style>
+:root{--bg:#101012;--panel:#1b1b20;--line:#34343b;--red:#cf1534;--ink:#f7f5f6;--muted:#b9b8c2;--good:#83e5b3}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#4a0a16 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;min-height:100vh}main{max-width:1120px;margin:auto;padding:22px 18px 50px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:0 0 18px}.mark{width:7px;min-height:48px;background:var(--red);border-radius:8px;display:inline-block}.brand{display:flex;align-items:center;gap:12px}.brand strong{font-size:clamp(20px,4vw,27px);font-weight:900;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.6px;text-transform:uppercase}h1{font-size:clamp(28px,5vw,39px);line-height:1.1;margin:0 0 10px;letter-spacing:-1.3px}h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0}p{margin:5px 0 16px}.muted{color:var(--muted);font-size:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 15px 40px #0002}.login{max-width:478px;margin:44px auto 0}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:#ff8b9b;margin-bottom:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}label,.label{font-weight:650;font-size:14px}input,select,textarea,button{font:inherit}input:not([type=file]),select,textarea{width:100%;border:1px solid #47474f;background:#101014;color:var(--ink);padding:12px;border-radius:10px;min-height:46px;min-width:0}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #ff8397;outline-offset:2px}button,.pick{border:1px solid transparent;cursor:pointer;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:750;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px;text-decoration:none}button.secondary,.pick{background:#24242b;border-color:#494950}button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}button:disabled,fieldset:disabled .pick{opacity:.55;cursor:not-allowed}button:hover:not(:disabled),.pick:hover{filter:brightness(1.13)}.full{width:100%}.stack{display:grid;gap:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{border:1px solid #826340;background:#332619;color:#ffe8bd;border-radius:12px;padding:13px;font-size:14px;margin:16px 0}.success{color:var(--good)}.error{color:#ffb3bc}.statusline{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:22px}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}.rounds{display:grid;gap:9px}.roundbtn{justify-content:space-between;text-align:left;background:#141417;border:1px solid var(--line);padding:13px;gap:10px;font-weight:650}.roundbtn.active{border-color:#f44760;background:#451721}.roundbtn span{overflow-wrap:anywhere}.roundbtn small{display:block;color:var(--muted);font-size:12px;font-weight:400}.pill{border-radius:999px;background:#232329;border:1px solid #4d4d55;color:var(--muted);padding:5px 9px;font-size:12px;white-space:nowrap}.pill.ready{color:var(--good);border-color:#3a8565}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.questions{display:grid;gap:12px}.question{border:1px solid var(--line);background:#141417;padding:15px;border-radius:14px;min-width:0}.question.tie{border-color:#806948}.qnum{height:34px;width:34px;display:inline-grid;place-items:center;background:#3c1820;color:#ffb3be;font-weight:900;border-radius:9px;margin-right:8px}.tie .qnum{background:#443820;color:#f5d894}.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.qhead h3{display:flex;align-items:center}.qbody{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px}.fileline{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.fileline span{font-size:13px;color:var(--muted);overflow-wrap:anywhere;max-width:100%}.pick{min-height:43px;padding:8px 11px;font-size:14px}.file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.file:focus+.pick{outline:2px solid #ff8397}.preview{display:block;max-width:100%;width:100%;max-height:250px;object-fit:contain;background:#09090b;border-radius:10px;margin-top:9px}.progress{height:6px;border-radius:20px;background:#393941;overflow:hidden}.progress div{height:100%;background:#fd4260;border-radius:20px;transition:width .2s}.actions{position:sticky;bottom:0;background:#19191eee;border:1px solid var(--line);margin-top:18px;padding:12px;border-radius:12px;backdrop-filter:blur(8px)}.actions .row{justify-content:flex-end}.danger{color:#ffb0bb}fieldset{border:0;padding:0;margin:0;min-width:0}footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}[hidden]{display:none!important}@media(max-width:780px){main{padding:16px 12px 34px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:16px}.login{margin:26px auto}.grid{gap:10px}.qbody{grid-template-columns:1fr 105px}.actions{position:static}.actions .row button{flex:1}.brand small{font-size:10px}.brand strong{font-size:20px}}@media(max-width:365px){.grid,.qbody{grid-template-columns:1fr}.actions .row{flex-direction:column}.actions button{width:100%}}
+#new,#importLabel,#draft,#ready,#reload,#quizPackage{display:none!important}</style></head>
+<body><main>
+<nav style="padding:12px;background:#381321;text-align:center;color:#ffda8b;font-weight:bold">ANMELDETEST · <a style="color:white;text-decoration:underline" href="leitung.html?admin=1">Zur Testleitung →</a></nav><header><div class="brand"><i class="mark"></i><div><strong>FCBQuizFieber</strong><small>Staffel 3 · Quizverwaltung</small></div></div><button id="leave" class="ghost" hidden>Abmelden</button></header>
+<section class="panel login" id="login">
+<div class="eyebrow">Admin-Bereich</div><h1>Servus, Armin & Pauli!</h1><p class="muted">Meldet euch mit eurem freigeschalteten Admin-Konto an, um Quizrunden gemeinsam vorzubereiten.</p>
+<form id="loginForm" class="stack"><div class="field"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required placeholder="E-Mail-Adresse"></div><div class="field"><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required placeholder="Passwort"><label style="display:flex;align-items:center;gap:12px;margin:16px 0;color:white"><input style="width:22px;height:22px;min-height:0;flex:none;accent-color:#db143b" type="checkbox" autocomplete="off" id="remember">Angemeldet bleiben</label><small style="display:block;margin-bottom:16px">Nur auf eigenen Geräten. Gilt für beide Testzugänge in diesem Browser.</small></div><button type="submit" id="sign">Anmelden</button></form>
+<p class="statusline" id="loginStatus" role="status" aria-live="polite"></p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><button class="secondary full" id="demo">Vorschau testen (ohne Anmeldung)</button><p class="muted" style="margin-top:10px">Die Vorschau speichert nur vorübergehend in diesem Fenster; es werden keine echten Quizdaten geladen.</p>
+</section>
+<section id="dashboard" hidden>
+<div class="notice" id="mode"></div><div class="layout"><aside class="panel">
+<div class="row"><h2>Meine Runden</h2><button class="ghost" id="reload" aria-label="Rundenliste aktualisieren">↻</button></div><button class="full" id="new">+ Neue Runde</button><div style="margin-top:9px"><input class="file" id="quizPackage" type="file" accept=".zip,application/zip"><label class="pick full" id="importLabel" for="quizPackage">Quizpaket importieren (.zip)</label></div><p id="importStatus" class="statusline muted" role="status" aria-live="polite"></p><div id="roundList" class="rounds" style="margin-top:14px"></div></aside>
+<div class="panel"><div class="row"><div><div class="eyebrow">Vorbereitung</div><h1 id="editorTitle">Neue Quizrunde</h1></div><span class="pill" id="roundStatus">Entwurf</span></div>
+<p class="muted">Originalfragenbilder hinterlegen, Lösungsbuchstaben auswählen und den Termin festlegen.</p>
+<form id="editForm"><fieldset id="editor">
+<div class="grid">
+<div class="field"><label for="number">Rundennummer</label><input id="number" type="number" min="1" max="999" required></div>
+<div class="field"><label for="count">Reguläre Fragen</label><select id="count"><option value="6">6 + Stichfrage</option><option value="7">7 + Stichfrage</option></select></div>
+<div class="field wide"><label for="theme">Quizthema</label><input id="theme" maxlength="150" placeholder="z. B. Bayern-Legenden" required></div>
+<div class="field"><label for="date">Quizdatum</label><input type="date" id="date" required></div>
+<div class="field"><label for="time">Startzeit (Berlin)</label><input type="time" id="time" value="20:00" required></div>
+</div>
+<div style="margin:22px 0 12px" class="stack"><div class="row"><h2>Fragen & Lösungen</h2><span class="muted" id="complete"></span></div><div class="progress"><div id="progress"></div></div></div>
+<div class="questions" id="questions"></div>
+<div class="actions"><div class="row"><button id="draft" class="secondary" type="button">Entwurf speichern</button><button id="ready" type="button">Als bereit markieren</button></div><p class="statusline" id="saveStatus" role="status" aria-live="polite"></p></div>
+</fieldset></form>
+</div></div></section>
+<footer>Armin & Pauli · #FCBQuizFieber3staffel · Entwicklungsstand: Fragenverwaltung</footer>
+</main><script>
+const API="https://tatmeufzskyfwvdvtpym.supabase.co", KEY="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr", BUCKET='quiz3-private-media';
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+let token=null, roleName='', isDemo=false, rows=[], sampleRows=[], edit=null, questions=[], dirty=false, busy=false; const sampleFiles=new Map(), objectUrls=new Set(); 
+const mimeExt={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
+const timezone='Europe/Berlin';
+const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function localFields(iso){const p=fmt.format(new Date(iso)).split(' ');return {date:p[0],time:p[1]}}
+function isoFromBerlin(date,time){const desired=Date.parse(date+'T'+time+':00Z');if(!Number.isFinite(desired))throw Error('Bitte gültiges Datum und Uhrzeit eingeben.');let n=desired;for(let i=0;i<3;i++){const f=localFields(n);n+=desired-Date.parse(f.date+'T'+f.time+':00Z')}const converted=localFields(n);if(converted.date!==date||converted.time!==time)throw Error('Diese Uhrzeit existiert in Berlin nicht.');return new Date(n).toISOString()}
+function nextThursday(){const n=new Date(localFields(Date.now()).date+'T12:00:00Z');n.setUTCDate(n.getUTCDate()+((4-n.getUTCDay()+7)%7||7));return n.toISOString().slice(0,10)}
+function id(){return crypto.randomUUID()}
+function newQ(){return {image_path:'',image_name:'',answer:'',note:'',file:null,url:''}}
+function showStatus(el,msg='',type=''){el.textContent=msg;el.className='statusline '+type}
+function setBusy(value){busy=value;$('quizPackage').disabled=value;$('importLabel').setAttribute('aria-disabled',String(value));$('editor').disabled=value;$('new').disabled=value;$('reload').disabled=value;$('leave').disabled=value;document.querySelectorAll('.roundbtn').forEach(b=>b.disabled=value)}
+function releaseUrls(){objectUrls.forEach(u=>URL.revokeObjectURL(u));objectUrls.clear()}
+function blobURL(file){const u=URL.createObjectURL(file);objectUrls.add(u);return u}
+function guard(){return !dirty||confirm('Nicht gespeicherte Änderungen verwerfen?')}
+function safePath(path){return path.split('/').map(encodeURIComponent).join('/')}
+async function req(path,options={},blob=false){
+ const headers={apikey:KEY,...options.headers};if(token)headers.Authorization='Bearer '+await access();if(options.method&&options.method!=='GET')throw Error('Anmeldetest: nur Ansicht.');
+ const response=await fetch(API+path,{...options,headers});if(!response.ok){let detail;try{detail=await response.json()}catch{};if(response.status===401&&token)throw Error('Sitzung abgelaufen. Bitte erneut anmelden.');throw Error(detail?.message||detail?.msg||detail?.error_description||('Anfrage fehlgeschlagen ('+response.status+').'))}
+ if(blob)return response.blob();if(response.status===204)return null;return response.text().then(x=>x?JSON.parse(x):null);
+}
+function getRounds(){return req('/rest/v1/quiz3_rounds?round_number=eq.999&select=*&order=round_number.desc')}
+function enter(demo,name){isDemo=demo;roleName=name;$('login').hidden=true;$('dashboard').hidden=false;$('leave').hidden=false;$('leave').textContent=demo?'Vorschau verlassen':'Abmelden';$('mode').textContent=demo?'VORSCHAU · Nur Testdaten in diesem Fenster. Kein Zugriff auf echte Quizrunden.':'Angemeldet als '+name+' · Privater Arbeitsbereich. „Bereit“ markiert nur die Vorbereitung; der automatische Quizstart folgt später.'}
+async function refresh(){rows=isDemo?sampleRows.slice():await getRounds();renderList()}
+function renderList(){const list=$('roundList');list.replaceChildren();if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Noch keine Runden gespeichert.';list.append(p)}for(const r of rows){const btn=document.createElement('button');btn.className='roundbtn'+(edit?.id===r.id?' active':'');btn.type='button';const label=document.createElement('span');label.textContent='Runde '+r.round_number+' · '+r.theme;const date=document.createElement('small');date.textContent=new Date(r.starts_at).toLocaleString('de-DE',{timeZone:timezone,dateStyle:'medium',timeStyle:'short'});label.append(date);const badge=document.createElement('span');badge.className='pill'+(r.status==='ready'?' ready':'');badge.textContent=r.status==='ready'?'Bereit':'Entwurf';btn.append(label,badge);btn.onclick=()=>{if(!busy&&guard())openRound(r)};list.append(btn)}}
+function openRound(r){releaseUrls();edit=r?structuredClone(r):{id:id(),round_number:rows.length?Math.max(...rows.map(x=>x.round_number))+1:1,theme:'',starts_at:isoFromBerlin(nextThursday(),'20:00'),regular_count:6,status:'draft'};questions=r?r.questions.map(q=>({...newQ(),...q})):Array.from({length:7},newQ);$('number').value=edit.round_number;$('theme').value=edit.theme;$('count').value=edit.regular_count;const d=localFields(edit.starts_at);$('date').value=d.date;$('time').value=d.time;dirty=false;$('editorTitle').textContent=r?'Runde '+edit.round_number:'Neue Quizrunde';updateBadge();renderQuestions();renderList();showStatus($('saveStatus'))}
+function updateBadge(){const b=$('roundStatus');b.textContent=dirty?'Ungespeichert':edit.status==='ready'?'Bereit':'Entwurf';b.className='pill'+(!dirty&&edit.status==='ready'?' ready':'')}
+function markDirty(){dirty=true;updateBadge()}
+function qComplete(q){return (q.file||q.image_path)&&['A','B','C'].includes(q.answer)}
+function updateProgress(){const num=questions.filter(qComplete).length;$('complete').textContent=num+' / '+questions.length+' vollständig';$('progress').style.width=(num/questions.length*100)+'%'}
+function tag(name,cls,text){const e=document.createElement(name);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const MAX_IMAGE=25*1024*1024,MAX_PACKAGE=8*MAX_IMAGE+1024*1024;
+const zipMime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
+const zipText=new TextDecoder('utf-8',{fatal:true});
+function invalidPackage(msg){throw Error(msg)}
+async function storedZip(file){
+ if(!file||file.size<22||file.size>MAX_PACKAGE)invalidPackage('Bitte ein gültiges Quizpaket (ZIP, maximal 201 MB) auswählen.');
+ const start=Math.max(0,file.size-65557),tail=new DataView(await file.slice(start).arrayBuffer());let e=-1;
+ for(let p=tail.byteLength-22;p>=0;p--)if(tail.getUint32(p,true)===0x06054b50&&p+22+tail.getUint16(p+20,true)===tail.byteLength){e=p;break}
+ if(e<0||tail.getUint16(e+4,true)||tail.getUint16(e+6,true))invalidPackage('Das ZIP-Paket ist beschädigt oder nicht unterstützt.');
+ const count=tail.getUint16(e+10,true),length=tail.getUint32(e+12,true),offset=tail.getUint32(e+16,true);
+ if(count!==tail.getUint16(e+8,true)||count<8||count>9||length>65536||offset+length!==start+e)invalidPackage('Das ZIP-Paket enthält nicht die erwartete Anzahl an Dateien.');
+ const central=new DataView(await file.slice(offset,offset+length).arrayBuffer());const entries=new Map();let p=0;let total=0;
+ for(let i=0;i<count;i++){
+  if(p+46>length||central.getUint32(p,true)!==0x02014b50)invalidPackage('Das ZIP-Inhaltsverzeichnis ist beschädigt.');
+  const flags=central.getUint16(p+8,true),method=central.getUint16(p+10,true),compressed=central.getUint32(p+20,true),size=central.getUint32(p+24,true),nameLen=central.getUint16(p+28,true),extraLen=central.getUint16(p+30,true),commentLen=central.getUint16(p+32,true),disk=central.getUint16(p+34,true),loc=central.getUint32(p+42,true),end=p+46+nameLen+extraLen+commentLen;
+  if(end>length||disk||(flags&0x41)||![0,8].includes(method)||compressed>MAX_IMAGE||size>MAX_IMAGE||loc+30>offset)invalidPackage('Nicht unterstützte oder zu große Datei im ZIP.');
+  const name=zipText.decode(new Uint8Array(central.buffer,p+46,nameLen));if(!/^[A-Za-z0-9._-]{1,100}$/.test(name)||entries.has(name)||name==='.'||name==='..')invalidPackage('Ungültiger oder doppelter Dateiname im Paket.');
+  total+=size;if(total>MAX_PACKAGE)invalidPackage('Das entpackte Quizpaket ist zu groß.');
+  if(method===0&&compressed!==size)invalidPackage('Beschädigte Datei im ZIP.');
+  entries.set(name,{name,flags,method,compressed,size,loc});p=end;
+ }
+ if(p!==length)invalidPackage('Das ZIP-Inhaltsverzeichnis ist nicht vollständig.');
+ async function read(name,limit){
+  const a=entries.get(name);if(!a||a.size>limit)invalidPackage('Datei fehlt oder ist zu groß: '+name);
+  const local=new DataView(await file.slice(a.loc,a.loc+30).arrayBuffer());if(local.byteLength!==30||local.getUint32(0,true)!==0x04034b50||local.getUint16(6,true)!==a.flags||local.getUint16(8,true)!==a.method)invalidPackage('Beschädigte ZIP-Datei: '+name);
+  const nl=local.getUint16(26,true),el=local.getUint16(28,true),pos=a.loc+30+nl+el;if(pos+a.compressed>offset)invalidPackage('Ungültige Dateigrenzen: '+name);
+  const localName=zipText.decode(await file.slice(a.loc+30,a.loc+30+nl).arrayBuffer());if(localName!==name)invalidPackage('Uneinheitlicher Dateiname im ZIP.');
+  const blob=file.slice(pos,pos+a.compressed);if(a.method===0)return blob;
+  if(typeof DecompressionStream!=='function')invalidPackage('Dieser Browser unterstützt das Entpacken nicht. Verwende ein unkomprimiertes FCBQuizFieber-Paket.');
+  let reader;try{reader=blob.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()}catch{invalidPackage('Dieser Browser unterstützt dieses ZIP-Format nicht.')}
+  const chunks=[];let n=0;try{while(true){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>a.size||n>limit){await reader.cancel();invalidPackage('Entpackte Datei überschreitet die erlaubte Größe.')}chunks.push(value)}}finally{reader.releaseLock()}
+  if(n!==a.size)invalidPackage('Datei konnte nicht vollständig entpackt werden: '+name);return new Blob(chunks);
+ }
+ return {entries,read};
+}
+async function checkImage(blob,mime){
+ const a=new Uint8Array(await blob.slice(0,16).arrayBuffer());const ascii=(i,n)=>String.fromCharCode(...a.slice(i,i+n));
+ const ok=mime==='image/png'?a.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>a[i]===v):mime==='image/jpeg'?a[0]===255&&a[1]===216&&a[2]===255:mime==='image/gif'?['GIF87a','GIF89a'].includes(ascii(0,6)):mime==='image/webp'?ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP':false;
+ if(!ok)invalidPackage('Ein Fragenbild hat kein unterstütztes Bildformat.');
+}
+async function parseQuizPackage(file){
+ const zip=await storedZip(file);const manifest=await zip.read('quiz.json',65536);let data;try{data=JSON.parse(await manifest.text())}catch{invalidPackage('Die Quizdatei (quiz.json) ist ungültig.')}
+ if(!data||data.format!=='FCBQuizFieber-Paket'||data.version!==1)invalidPackage('Dieses Paket gehört nicht zum FCBQuizFieber-Paketformat.');
+ const count=data.regular_count;if(![6,7].includes(count)||!Array.isArray(data.questions)||data.questions.length!==count+1||zip.entries.size!==count+2)invalidPackage('Benötigt werden 6 oder 7 reguläre Fragen plus Stichfrage (inklusive aller Bilder).');
+ if(typeof data.theme!=='string'||!data.theme.trim()||data.theme.length>150)invalidPackage('Das Quizthema fehlt oder ist zu lang.');
+ if(!Number.isInteger(data.round_number)||data.round_number<1||data.round_number>999)invalidPackage('Die Rundennummer ist ungültig.');
+ if(typeof data.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(data.date)||typeof data.time!=='string'||!/^\d{2}:\d{2}$/.test(data.time))invalidPackage('Datum oder Startzeit fehlen.');
+ const starts=isoFromBerlin(data.date,data.time),seen=new Set();const qs=[];
+ for(let i=0;i<data.questions.length;i++){
+  const q=data.questions[i];if(!q||typeof q.image!=='string'||seen.has(q.image)||!['A','B','C'].includes(q.answer)||('note' in q&&(typeof q.note!=='string'||q.note.length>500)))invalidPackage('Ungültige Fragenangaben bei '+(i===count?'der Stichfrage':'Frage '+(i+1))+'.');
+  const ext=q.image.split('.').pop().toLowerCase();const mime=zipMime[ext];if(!mime)invalidPackage('Nicht unterstütztes Bildformat: '+q.image);seen.add(q.image);
+  const blob=await zip.read(q.image,MAX_IMAGE);await checkImage(blob,mime);qs.push({...newQ(),file:new File([blob],q.image,{type:mime}),answer:q.answer,note:q.note||''});
+ }
+ return {round_number:data.round_number,theme:data.theme.trim(),starts_at:starts,regular_count:count,questions:qs};
+}
+async function importPackage(file){
+ if(!file||busy)return;if(!guard())return;setBusy(true);showStatus($('importStatus'),'Quizpaket wird geprüft …');
+ try{
+  const parsed=await parseQuizPackage(file);
+  if(rows.some(r=>r.round_number===parsed.round_number))invalidPackage('Runde '+parsed.round_number+' ist bereits vorhanden. Es wurde nichts überschrieben.');
+  openRound(null);edit={...edit,round_number:parsed.round_number,theme:parsed.theme,starts_at:parsed.starts_at,regular_count:parsed.regular_count};
+  $('number').value=edit.round_number;$('theme').value=edit.theme;$('count').value=edit.regular_count;const fields=localFields(edit.starts_at);$('date').value=fields.date;$('time').value=fields.time;
+  questions=parsed.questions.map(q=>({...q,url:blobURL(q.file)}));markDirty();$('editorTitle').textContent='Runde '+edit.round_number;renderQuestions();showStatus($('importStatus'),questions.length+' Fragen importiert.','success');showStatus($('saveStatus'),'Paket geladen. Bitte prüfen und anschließend speichern.','success');
+ }catch(e){showStatus($('importStatus'),e.message||'Quizpaket konnte nicht importiert werden.','error')}finally{setBusy(false)}
+}
+
+function renderQuestions(){const wrap=$('questions');wrap.replaceChildren();questions.forEach((q,i)=>{
+ const tie=i===questions.length-1,card=tag('div','question'+(tie?' tie':'')),head=tag('div','qhead'),title=tag('h3'),num=tag('span','qnum',tie?'★':String(i+1));title.append(num,document.createTextNode(tie?'Stichfrage':'Frage '+(i+1)));const badge=tag('span','pill',qComplete(q)?'Vollständig':'Offen');if(qComplete(q))badge.classList.add('ready');head.append(title,badge);card.append(head);
+ const body=tag('div','qbody'),left=tag('div','field'),right=tag('div','field');left.append(tag('span','label','Original-Fragenbild'));const fileline=tag('div','fileline'),input=tag('input','file');input.type='file';input.accept='image/png,image/jpeg,image/gif,image/webp';input.id='file-'+i;const pick=tag('label','pick',q.file||q.image_path?'Bild ersetzen':'Bild auswählen');pick.htmlFor=input.id;const filename=tag('span','',q.file?.name||q.image_name||'Kein Bild');fileline.append(input,pick,filename);left.append(fileline);const pic=tag('img','preview');pic.loading='lazy';pic.decoding='async';pic.alt=(tie?'Stichfrage':'Frage '+(i+1))+' – Vorschau';pic.hidden=!q.url;if(q.url)pic.src=q.url;left.append(pic);
+ const view=tag('button','ghost','Vorschau laden');view.type='button';view.hidden=!!q.url||!q.image_path;left.append(view);const viewStatus=tag('span','muted');left.append(viewStatus);
+ view.onclick=async()=>{view.disabled=true;const original=q.image_path;try{const file=isDemo?sampleFiles.get(original):await req('/storage/v1/object/authenticated/'+BUCKET+'/'+safePath(original),{},true);if(!file)throw Error('Bild nicht verfügbar.');if(q.image_path!==original||q.file)return;q.url=blobURL(file);pic.src=q.url;pic.hidden=false;view.hidden=true;viewStatus.textContent=''}catch(e){viewStatus.textContent=e.message;view.disabled=false}};
+ input.onchange=()=>{const f=input.files[0];if(!f)return;if(!mimeExt[f.type]||f.size>26214400){showStatus($('saveStatus'),'Bitte PNG, JPG, WebP oder GIF bis 25 MB wählen.','error');input.value='';return}q.file=f;q.url=blobURL(f);pic.src=q.url;pic.hidden=false;filename.textContent=f.name;pick.textContent='Bild ersetzen';view.hidden=true;markDirty();updateProgress();badge.textContent=qComplete(q)?'Vollständig':'Offen';badge.classList.toggle('ready',!!qComplete(q))};
+ const label=tag('label','','Richtige Antwort');label.htmlFor='answer-'+i;const select=tag('select');select.id=label.htmlFor;for(const [val,text] of [['','– wählen –'],['A','A'],['B','B'],['C','C']]){const opt=tag('option','',text);opt.value=val;select.append(opt)}select.value=q.answer;select.onchange=()=>{q.answer=select.value;markDirty();updateProgress();badge.textContent=qComplete(q)?'Vollständig':'Offen';badge.classList.toggle('ready',!!qComplete(q))};right.append(label,select);
+ body.append(left,right);card.append(body);const noteWrap=tag('div','field');noteWrap.style.marginTop='10px';const noteLabel=tag('label','','Notiz oder Lösungstext (optional)');noteLabel.htmlFor='note-'+i;const note=tag('input');note.id=noteLabel.htmlFor;note.type='text';note.maxLength=500;note.placeholder='z. B. 1900 – Gründungsjahr';note.value=q.note||'';note.oninput=()=>{q.note=note.value;markDirty()};noteWrap.append(noteLabel,note);card.append(noteWrap);wrap.append(card);
+ });updateProgress()}
+async function save(status){
+ if(busy||!$('editForm').reportValidity())return;
+ if(status==='ready'&&!questions.every(qComplete)){showStatus($('saveStatus'),'Bitte für jede Frage und die Stichfrage ein Bild und die richtige Antwort hinterlegen.','error');return}
+ setBusy(true);showStatus($('saveStatus'),'Wird gespeichert …');
+ try{
+ const r={id:edit.id,round_number:Number($('number').value),theme:$('theme').value.trim(),starts_at:isoFromBerlin($('date').value,$('time').value),regular_count:Number($('count').value),status};
+ if(!r.theme)throw Error('Bitte ein Thema eingeben.');
+ for(let i=0;i<questions.length;i++){const q=questions[i];if(q.file){showStatus($('saveStatus'),'Bild '+(i+1)+' von '+questions.length+' wird vorbereitet …');const path=edit.id+'/'+id()+'.'+mimeExt[q.file.type];if(isDemo){sampleFiles.set(path,q.file)}else await req('/storage/v1/object/'+BUCKET+'/'+safePath(path),{method:'POST',headers:{'Content-Type':q.file.type,'x-upsert':'false'},body:q.file});q.image_path=path;q.image_name=q.file.name;q.file=null}}
+ r.questions=questions.map(({image_path,image_name,answer,note})=>({image_path,image_name,answer,note}));
+ let saved;if(isDemo){if(sampleRows.some(x=>x.round_number===r.round_number&&x.id!==r.id))throw Error('Die Rundennummer existiert bereits.');saved={...r,updated_at:new Date().toISOString()};sampleRows=[saved,...sampleRows.filter(x=>x.id!==r.id)]}
+ else{
+ const updating=!!edit.updated_at;const path='/rest/v1/quiz3_rounds'+(updating?'?id=eq.'+encodeURIComponent(r.id)+'&updated_at=eq.'+encodeURIComponent(edit.updated_at):'');const data=await req(path,{method:updating?'PATCH':'POST',headers:{'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(r)});if(!data?.length)throw Error('Die Runde wurde zwischenzeitlich geändert. Bitte neu laden.');saved=data[0]}
+ edit=saved;dirty=false;updateBadge();$('editorTitle').textContent='Runde '+saved.round_number;
+ try{await refresh()}catch(e){showStatus($('saveStatus'),'Gespeichert. Rundenliste konnte nicht aktualisiert werden: '+e.message,'error');return}
+ renderQuestions();showStatus($('saveStatus'),(isDemo?'Vorschau: ':'')+(status==='ready'?'Runde als bereit markiert. Kein Quizstart ausgelöst.':'Entwurf gespeichert.'),'success')
+ }catch(e){renderQuestions();showStatus($('saveStatus'),e.message,'error')}finally{setBusy(false)}
+}
+
+// Separate test session, shared only by the two admin views.
+const storageKey='fcb3:admin:test:v1';
+let current=null, persistent=false, restoring=false;
+const memoryLock=fn=>navigator.locks?navigator.locks.request(storageKey,fn):fn();
+function readStored(){
+ const raw=localStorage.getItem(storageKey);
+ if(!raw)return null;
+ try{const x=JSON.parse(raw);if(x.id&&x.refresh&&x.access&&x.exp)return x}catch{}
+ localStorage.removeItem(storageKey);return null;
+}
+function resetView(){
+ current=null;persistent=false;
+ if(typeof dirty!=='undefined')dirty=false;
+ document.body.replaceChildren();location.reload();
+}
+function changed(){if(persistent&&readStored()?.id!==current?.id)resetView()}
+window.addEventListener('storage',e=>{if(e.key===storageKey||!e.key)changed()});
+window.addEventListener('pageshow',changed);
+async function authenticate(kind,body,id=crypto.randomUUID()){
+ const r=await fetch(API+'/auth/v1/token?grant_type='+kind,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw Object.assign(Error(kind==='password'?'Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.':'Sitzung konnte nicht erneuert werden. Bitte erneut anmelden.'),{invalid:[400,401,403].includes(r.status)});
+ const v=await r.json();
+ if(!v.access_token||!v.refresh_token)throw Error('Anmeldung unvollständig.');
+ return {id,access:v.access_token,refresh:v.refresh_token,exp:Date.now()+1000*(v.expires_in||3600)};
+}
+async function access(){
+ return memoryLock(async()=>{
+ let x=persistent?readStored():current;
+ if(!x||x.id!==current?.id)throw Error('Bitte neu anmelden.');
+ if(x.exp<Date.now()+60000){
+ try{x=await authenticate('refresh_token',{refresh_token:x.refresh},x.id)}
+ catch(e){if(e.invalid&&persistent&&readStored()?.id===x.id){localStorage.removeItem(storageKey);resetView()}throw e}
+ if(persistent){if(readStored()?.id!==x.id)throw Error('Bitte neu anmelden.');localStorage.setItem(storageKey,JSON.stringify(x))}
+ }
+ current=x;return x.access;
+ });
+}
+async function forget(){
+ const id=current?.id;
+ let old=current;
+ await memoryLock(()=>{
+ if(persistent){const x=readStored();if(x?.id===id){old=x;localStorage.removeItem(storageKey)}}
+ persistent=false;current=null;
+ });
+ if(old)try{await fetch(API+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+old.access},signal:AbortSignal.timeout(5000)})}catch{}
+}
+async function signIn(saved){
+ if(restoring||current)return;
+ restoring=true;lockLogin(true);
+ const remember=saved||$('remember').checked;
+ try{
+ notifyLogin(saved?'Anmeldung wird geprüft …':'Anmeldung läuft …');
+ if(saved){current=saved;persistent=true}
+ else{
+ const credentials={email:$('email').value.trim(),password:$('password').value};
+ $('password').value='';
+ current=await authenticate('password',credentials);
+ }
+ const name=await authorize(await access());
+ if(remember&&!saved){
+ try{await memoryLock(()=>{localStorage.setItem(storageKey,JSON.stringify(current));persistent=true})}
+ catch{alert('Dieser Browser blockiert das Speichern. Du bleibst nur in diesem Fenster angemeldet.')}
+ }
+ if(persistent&&readStored()?.id!==current.id)throw Error('Anmeldung geändert.');
+ showPanel(name);notifyLogin('');
+ }catch(e){
+ clearAccess();
+ if(!saved||e.denied)await forget();
+ current=null;persistent=false;
+ notifyLogin(e.message||'Bitte erneut anmelden.');
+ }finally{restoring=false;lockLogin(false)}
+}
+function initLogin(){
+ $('loginForm').onsubmit=e=>{e.preventDefault();signIn(null)};
+ try{const s=readStored();if(s)signIn(s)}catch{$('remember').disabled=true;notifyLogin('Speichern ist hier nicht verfügbar.')}
+}
+
+function lockLogin(v){$('sign').disabled=$('demo').disabled=v}
+function notifyLogin(t){showStatus($('loginStatus'),t)}
+function clearAccess(){token=null}
+async function authorize(t){
+ token=t;
+ const profile=await req('/rest/v1/quiz3_admins?select=display_name&limit=1');
+ if(!profile?.length)throw Object.assign(Error('Kein Admin-Zugang.'),{denied:true});
+ rows=await getRounds();return profile[0].display_name
+}
+function showPanel(name){enter(false,name);openRound(rows[0]||null);$('mode').textContent='Angemeldet als '+name+' · Anmeldetest · Nur Ansicht von Runde 999. Speichern deaktiviert.';$('editor').disabled=true}
+
+$('demo').onclick=()=>{token=null;sampleRows=[];sampleFiles.clear();rows=[];enter(true,'Vorschau');openRound(null)};
+$('leave').onclick=async()=>{if(busy||!guard())return;showStatus($('importStatus'));$('leave').disabled=true;try{if(token){await forget();resetView();return}}catch{}finally{token=null;releaseUrls();dirty=false;rows=[];sampleRows=[];sampleFiles.clear();edit=null;questions=[];$('questions').replaceChildren();$('roundList').replaceChildren();$('dashboard').hidden=true;$('login').hidden=false;$('leave').hidden=true;$('leave').disabled=false;showStatus($('loginStatus'));}};
+$('quizPackage').onchange=()=>{const f=$('quizPackage').files[0];$('quizPackage').value='';if(f)void importPackage(f)};
+$('new').onclick=()=>{if(!busy&&guard())openRound(null)};
+$('reload').onclick=async()=>{if(busy||!guard())return;setBusy(true);try{const current=edit?.id;await refresh();openRound(rows.find(r=>r.id===current)||rows[0]||null)}catch(e){showStatus($('saveStatus'),e.message,'error')}finally{setBusy(false)}};
+$('count').onchange=()=>{const count=Number($('count').value),tie=questions[questions.length-1],regular=questions.slice(0,-1);if(count<regular.length&&regular.slice(count).some(q=>q.file||q.image_path||q.answer||q.note)&&!confirm('Die letzte reguläre Frage wird entfernt. Fortfahren?')){$('count').value=String(regular.length);return}while(regular.length<count)regular.push(newQ());questions=[...regular.slice(0,count),tie];markDirty();renderQuestions()};
+['number','theme','date','time'].forEach(id=>$(id).oninput=markDirty);$('editForm').onsubmit=e=>e.preventDefault();$('draft').onclick=()=>save('draft');$('ready').onclick=()=>save('ready');window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+})();
+initLogin();
+</script></body></html>
+
+
