@@ -22,6 +22,9 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <div id="status" class="status" role="status" aria-live="polite"></div><footer>❤️🤍 FCBQuizFieber · MIA SAN MIA</footer>
 </main><script>
 function ceremony(root,phase,totals,solo=false){
+ const key=phase==='finished'?JSON.stringify([solo,totals]):null;
+ if(key&&root.firstChild&&root.awardKey===key)return;
+ root.awardKey=key;
  root.replaceChildren();
  if(phase!=='finished'||!totals?.length)return;
  const list=totals.slice().sort((a,b)=>b.points-a.points);
@@ -32,7 +35,7 @@ function ceremony(root,phase,totals,solo=false){
  frame.style.cssText='position:relative;aspect-ratio:1672/941;width:100%;margin:12px auto;overflow:hidden;border-radius:12px;background:#120d16';
  const img=document.createElement('img');img.alt='Siegerehrung mit Armin und Paul';
  img.style.cssText='width:100%;height:100%;display:block;max-height:none;object-fit:fill';
- img.src='test/sieger.webp';
+ const labels=[];
  frame.append(img);
  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');
  overlay.setAttribute('viewBox','0 0 1672 941');overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%';
@@ -41,6 +44,7 @@ function ceremony(root,phase,totals,solo=false){
  const node=document.createElementNS(overlay.namespaceURI,'text');
  node.setAttribute('text-anchor','middle');node.setAttribute('x',x);node.setAttribute('y',y);
  node.style.cssText='fill:'+color+';font:bold '+size+'px Arial,sans-serif;letter-spacing:0;text-transform:none';
+ labels.push({x,y,value,size,color});
  node.textContent=value;overlay.append(node);
  if(node.getComputedTextLength()>275){node.setAttribute('textLength','275');node.setAttribute('lengthAdjust','spacingAndGlyphs')}
  }
@@ -48,6 +52,31 @@ function ceremony(root,phase,totals,solo=false){
  const x=[836,492,1180][i], y=[648,694,697][i];
  line(x,y,p.name,47,'#fff');line(x,y+47,solo?p.points+' von 7':p.points+(p.points===1?' Punkt':' Punkte'),39,['#ffdb78','#e6eeff','#ffbf93'][i])
  });
+ const download=document.createElement('a');
+ download.style.cssText='display:inline-block;background:#b80026;color:white;border-radius:12px;padding:14px 18px;font:bold 16px Arial,sans-serif;text-decoration:none;margin:0 0 16px';
+ download.textContent='Siegerbild wird vorbereitet …';
+ root.append(download);
+ function failed(){download.textContent='Bild konnte nicht erstellt werden. Bitte Seite neu laden.';root.awardKey=null}
+ img.onerror=failed;
+ img.onload=()=>{
+ try{
+ const canvas=document.createElement('canvas');
+ canvas.width=1672;canvas.height=941;
+ const ctx=canvas.getContext('2d');
+ ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ ctx.textAlign='center';
+ for(const {x,y,value,size,color} of labels){
+ ctx.fillStyle=color;ctx.font='bold '+size+'px Arial,sans-serif';
+ ctx.fillText(value,x,y,275);
+ }
+ const url=canvas.toDataURL('image/png');
+ if(!url.startsWith('data:image/png;base64,'))throw Error();
+ download.download='FCBQuizFieber-Staffel3-Siegerehrung.png';
+ download.href=url;
+ download.textContent='📥 Siegerbild herunterladen';
+ }catch(e){failed()}
+ };
+ img.src='test/sieger.webp';
 }
 
 "use strict";
