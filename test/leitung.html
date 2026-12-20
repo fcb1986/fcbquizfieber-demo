@@ -14,13 +14,42 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><label style="display:flex;align-items:center;gap:12px;margin:16px 0;color:white"><input style="width:22px;height:22px;min-height:0;flex:none;accent-color:#db143b" type="checkbox" autocomplete="off" id="remember">Angemeldet bleiben</label><small style="display:block;margin-bottom:16px">Nur auf eigenen Geräten. Gilt für beide Testzugänge in diesem Browser.</small><button class="full" id="loginBtn">Anmelden</button></form></section>
 <section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button></section>
 <section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><label>Einladungscode</label><div class="code" id="roomCode"></div><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
-<section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Antwortprotokoll</h2><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
+<section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div id="adminPreis"></div><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Antwortprotokoll</h2><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
 <section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted">Du brauchst keine App und kein Konto. Namen eingeben, beitreten und auf den Start warten.</p><form id="joinForm"><label for="code">Einladungscode</label><input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" required><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><button id="joinBtn" class="full">Arena betreten</button></form></section>
 <section id="waiting" class="panel waiting" hidden><div class="eyebrow" id="waitLabel">Arena geöffnet</div><h1 id="waitTitle">Es geht gleich los!</h1><div id="waitClock" class="countlarge" hidden></div><p id="waitText" class="muted"></p></section>
 <section id="questionPanel" class="panel" hidden><div class="clockrow"><div><div class="eyebrow" id="questionNumber">Frage 1</div><p class="muted">A, B oder C</p></div><div id="playerClock" class="clock">00:30</div></div><div class="progress"><div id="bar"></div></div><img id="questionImage" class="questionimg" alt="Original-Fragenbild der Testrunde" hidden><div id="imageLoading" class="muted" style="padding:18px;text-align:center">Fragenbild wird geladen …</div><div class="choices" id="choices"><button type="button" data-choice="A" aria-pressed="false">A</button><button type="button" data-choice="B" aria-pressed="false">B</button><button type="button" data-choice="C" aria-pressed="false">C</button></div><button id="submit" class="full" disabled>Antwort verbindlich abgeben</button><p class="choicehint" id="choiceHint">Erst auswählen, dann bestätigen. Die erste Abgabe zählt.</p></section>
-<section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
+<section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerPreis"></div><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
 <div id="status" class="status" role="status" aria-live="polite"></div><footer>❤️🤍 FCBQuizFieber · MIA SAN MIA</footer>
 </main><script>
+function ceremony(root,phase,totals,solo=false){
+ root.replaceChildren();
+ if(phase!=='finished'||!totals?.length)return;
+ const list=totals.slice().sort((a,b)=>b.points-a.points);
+ if(!solo&&list.some((p,i)=>i>0&&i<=3&&p.points===list[i-1].points)){
+ root.textContent='Gleichstand auf dem Podest · Die Siegerehrung wartet auf die Entscheidung.';return;
+ }
+ const frame=document.createElement('div');
+ frame.style.cssText='position:relative;aspect-ratio:1672/941;width:100%;margin:12px auto;overflow:hidden;border-radius:12px;background:#120d16';
+ const img=document.createElement('img');img.alt='Siegerehrung mit Armin und Paul';
+ img.style.cssText='width:100%;height:100%;display:block;max-height:none;object-fit:fill';
+ img.src='sieger.webp';
+ frame.append(img);
+ const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ overlay.setAttribute('viewBox','0 0 1672 941');overlay.style.cssText='position:absolute;inset:0;width:100%;height:100%';
+ frame.append(overlay);root.append(frame);
+ function line(x,y,value,size,color){
+ const node=document.createElementNS(overlay.namespaceURI,'text');
+ node.setAttribute('text-anchor','middle');node.setAttribute('x',x);node.setAttribute('y',y);
+ node.style.cssText='fill:'+color+';font:bold '+size+'px Arial,sans-serif;letter-spacing:0;text-transform:none';
+ node.textContent=value;overlay.append(node);
+ if(node.getComputedTextLength()>275){node.setAttribute('textLength','275');node.setAttribute('lengthAdjust','spacingAndGlyphs')}
+ }
+ list.slice(0,3).forEach((p,i)=>{
+ const x=[836,492,1180][i], y=[648,694,697][i];
+ line(x,y,p.name,47,'#fff');line(x,y+47,solo?p.points+' von 7':p.points+(p.points===1?' Punkt':' Punkte'),39,['#ffdb78','#e6eeff','#ffbf93'][i])
+ });
+}
+
 "use strict";
 const API="https://tatmeufzskyfwvdvtpym.supabase.co", KEY="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr";
 const endpoint=API+"/functions/v1/quiz3-live-test";
@@ -69,7 +98,7 @@ function renderAdmin(){
  $("adminPhase").textContent=labels[state.phase];$("roomTiming").textContent=state.regular_count+" Testfragen · "+state.question_seconds+" Sek. / "+state.pause_seconds+" Sek. Pause";
  $("roomCode").textContent=state.code;$("openPlayer").href=linkFor(state.code);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
  show("adminClockBox",!!state.deadline);show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
- ranking($("adminRanking"),state.totals);
+ ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
  const log=$("log");log.replaceChildren();
  for(const a of state.answers||[]){const tr=document.createElement("tr");const time=new Date(a.received_at).toLocaleTimeString("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:3});for(const val of [a.question_index,a.name,a.choice,time,a.points]){const td=document.createElement("td");td.textContent=val;tr.append(td)}tr.children[2].className=a.correct?"success":"wrong";log.append(tr)}
 }
@@ -92,7 +121,7 @@ function renderPlayer(){
  }else{
  knownQuestion=null;selected="";submission=null;imageGeneration++;show("questionImage",false);$("questionImage").removeAttribute("src");
  if(state.phase==="finished"){
- ranking($("playerRanking"),state.totals);
+ ranking($("playerRanking"),state.totals);ceremony($("playerPreis"),state.phase,state.totals);
  const tied=state.totals?.length>=2&&state.totals[0].points===state.totals[1].points;
  $("tieNote").textContent=tied?"Gleichstand – die Stichfrage folgt in einer späteren Testversion.":"";
  $("solutions").replaceChildren();for(const q of state.solutions||[]){const div=document.createElement("div");div.className="solution";const bold=document.createElement("strong");bold.textContent="Frage "+q.question+": "+q.answer;div.append(bold);if(q.note){const p=document.createElement("p");p.className="muted";p.textContent=q.note;div.append(p)}$("solutions").append(div)}
@@ -209,4 +238,5 @@ if(isAdmin)displayAdminLogin();else{$("code").value=(query.get("code")||"").toUp
 setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 if(isAdmin)initLogin();
 </script></body></html>
+
 
