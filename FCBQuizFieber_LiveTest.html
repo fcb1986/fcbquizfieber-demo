@@ -13,9 +13,9 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <div class="testnote">🧪 Testrunde 999 – keine echte Quizrunde. Keine Auswirkungen auf die laufende Staffel.</div>
 <section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="loginBtn">Anmelden</button></form></section>
 <section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button></section>
-<section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><label>Einladungscode</label><div class="code" id="roomCode"></div><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
+<section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><p class="muted">Teilt den Spielerlink mit euren Mitspielern.</p><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
 <section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div id="adminPreis"></div><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Antwortprotokoll</h2><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
-<section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted"><span id="joinHelp"></span></p><form id="joinForm"><div id="manualCode"><label for="code">Einladungscode</label><input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" required></div><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><label id="rememberLabel"><input type="checkbox" id="rememberName">Quiznamen auf diesem Gerät merken</label><button id="joinBtn" class="full">Arena betreten</button></form></section>
+<section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted"><span id="joinHelp"></span></p><a id="soloLink" href="./test/?v=4" style="display:inline-block;padding:16px 0" hidden>Zur Test-Arena →</a><form id="joinForm" hidden><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><label id="rememberLabel"><input type="checkbox" id="rememberName">Quiznamen auf diesem Gerät merken</label><button id="joinBtn" class="full">Arena betreten</button></form></section>
 <section id="waiting" class="panel waiting" hidden><div class="eyebrow" id="waitLabel">Arena geöffnet</div><h1 id="waitTitle">Es geht gleich los!</h1><div id="waitClock" class="countlarge" hidden></div><p id="waitText" class="muted"></p></section>
 <section id="questionPanel" class="panel" hidden><div class="clockrow"><div><div class="eyebrow" id="questionNumber">Frage 1</div><p class="muted">A, B oder C</p></div><div id="playerClock" class="clock">00:30</div></div><div class="progress"><div id="bar"></div></div><img id="questionImage" class="questionimg" alt="Original-Fragenbild der Testrunde" hidden><div id="imageLoading" class="muted" style="padding:18px;text-align:center">Fragenbild wird geladen …</div><div class="choices" id="choices"><button type="button" data-choice="A" aria-pressed="false">A</button><button type="button" data-choice="B" aria-pressed="false">B</button><button type="button" data-choice="C" aria-pressed="false">C</button></div><button id="submit" class="full" disabled>Antwort verbindlich abgeben</button><p class="choicehint" id="choiceHint">Erst auswählen, dann bestätigen. Die erste Abgabe zählt.</p></section>
 <section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerPreis"></div><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
@@ -99,11 +99,12 @@ async function run(fn){if(busy)return;revision++;busy=true;message();try{await f
 function displayAdminLogin(){show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
 function adminHome(){show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
 const quizNameKey='fcbquiz3-test-nickname';
+let invitedRoom='';
 function invitation(code){
  const direct=/^[A-F0-9]{12}$/.test(code);
- $('code').value=direct?code:'';
- show('manualCode',!direct);
- $('joinHelp').textContent=direct?'Gib deinen Quiznamen ein und tippe auf „Arena betreten“.':'Öffne den Spielerlink von Armin oder Paul. Du kannst auch den Einladungscode eingeben.';
+ invitedRoom=direct?code:'';
+ show('joinForm',direct);show('soloLink',!direct);
+ $('joinHelp').textContent=direct?'Gib deinen Quiznamen ein und tippe auf „Arena betreten“.':'Tippe auf den Spielerlink, den dir Armin oder Paul geschickt hat. Noch keinen Link bekommen? Frag einen der beiden oder probiere das Quiz alleine aus.';
  return direct;
 }
 function saveQuizName(){
@@ -131,7 +132,7 @@ function renderButtons(){
  document.querySelectorAll("[data-choice]").forEach(b=>b.disabled=!allowed);
  $("submit").disabled=!allowed||!selected;
 }
-function linkFor(code){const url=new URL("https://fcb1986.github.io/fcbquizfieber-demo/FCBQuizFieber_LiveTest.html");url.searchParams.set("code",code);return url.href}
+function linkFor(code){const url=new URL("https://fcb1986.github.io/fcbquizfieber-demo/FCBQuizFieber_LiveTest.html");url.searchParams.set("code",code);url.searchParams.set("v","4");return url.href}
 function ranking(root,totals){
  root.replaceChildren();if(!totals?.length){const p=document.createElement("p");p.className="muted";p.textContent="Noch keine Mitspieler.";root.append(p);return}
  let prev=null,rank=0;
@@ -141,7 +142,7 @@ function renderAdmin(){
  show("adminHome",false);show("room",true);show("adminResults",true);
  const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in Kürze",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
  $("adminPhase").textContent=labels[state.phase];$("roomTiming").textContent=state.regular_count+" Testfragen · "+state.question_seconds+" Sek. / "+state.pause_seconds+" Sek. Pause";
- $("roomCode").textContent=state.code;$("openPlayer").href=linkFor(state.code);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
+ $("openPlayer").href=linkFor(state.code);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
  show("adminClockBox",!!state.deadline);show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
  ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
  const log=$("log");log.replaceChildren();
@@ -180,7 +181,7 @@ async function poll(){
  if(busy||polling||(!isAdmin&&!playerToken)||(isAdmin&&(!jwt||!adminId)))return;
  if(state&&["finished","stopped"].includes(state.phase))return;
  polling=true;const snapshot=revision;try{const v=isAdmin?await call("admin_state",{id:adminId}):await call("player_state",{token:playerToken,known_question:knownQuestion});if(snapshot!==revision||busy)return;setState(v);if(errorCount)message();errorCount=0}
- catch(e){if(snapshot!==revision||busy)return;errorCount++;message(e.message);if(e.status===401){if(isAdmin){jwt="";adminId="";state=null;displayAdminLogin()}else{storage.remove(playerKey($("code").value));playerToken="";state=null;playerJoin()}}}
+ catch(e){if(snapshot!==revision||busy)return;errorCount++;message(e.message);if(e.status===401){if(isAdmin){jwt="";adminId="";state=null;displayAdminLogin()}else{storage.remove(playerKey(invitedRoom));playerToken="";state=null;playerJoin()}}}
  finally{polling=false;renderButtons()}
 }
 $("loginForm").onsubmit=e=>{e.preventDefault();return run(async()=>{const r=await fetch(API+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});const v=await r.json();$("password").value="";if(!r.ok||!v.access_token)throw Error("Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.");jwt=v.access_token;try{const a=await call("admin_login");$("adminName").textContent="Angemeldet als "+a.name;adminHome()}catch(e){jwt="";throw e}})};
@@ -190,13 +191,13 @@ $("start").onclick=()=>run(async()=>{if(!confirm("Testrunde jetzt starten?"))ret
 $("stop").onclick=()=>run(async()=>{if(!confirm("Diesen Test wirklich beenden?"))return;setState(await call("admin_stop",{id:adminId}))});
 $("back").onclick=()=>{revision++;adminId="";state=null;adminHome()};
 $("copy").onclick=async()=>{if(!state)return;try{await navigator.clipboard.writeText(linkFor(state.code));message("Spielerlink kopiert. Du kannst ihn jetzt verschicken.",true)}catch{message("Bitte den Link über „Spieleransicht öffnen“ kopieren.")}};
-$("joinForm").onsubmit=e=>{e.preventDefault();return run(async()=>{const code=$("code").value.trim().toUpperCase();const name=$('name').value.trim();
+$("joinForm").onsubmit=e=>{e.preventDefault();return run(async()=>{const code=invitedRoom;if(!code)throw Error('Bitte öffne den aktuellen Spielerlink.');const name=$('name').value.trim();
  if(name.length<2)throw Error('Bitte gib mindestens zwei Zeichen für deinen Quiznamen ein.');
  let v;try{v=await call('player_join',{code,name})}catch(err){
- if($('manualCode').hidden){show('manualCode',true);$('joinHelp').textContent='Prüfe bei Bedarf den Code oder öffne den aktuellen Spielerlink.'}
+ if(/code|raum.*(gefunden|abgelaufen)/i.test(err.message))throw Error('Bitte öffne den neuesten Spielerlink von Armin oder Paul.');
  throw err
  }
- saveQuizName();playerToken=v.token;$("code").value=code;storage.set(playerKey(code),playerToken);try{const url=new URL(location.href);url.searchParams.set("code",code);history.replaceState(null,"",url)}catch{}setState(v)})};
+ saveQuizName();playerToken=v.token;storage.set(playerKey(code),playerToken);try{const url=new URL(location.href);url.searchParams.set("code",code);history.replaceState(null,"",url)}catch{}setState(v)})};
 document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{if(b.disabled)return;selected=b.dataset.choice;drawChoices();renderButtons()});
 $("submit").onclick=()=>run(async()=>{if(!selected||submission||state?.phase!=="question"||countdown()===0)return;const q=state.question;const v=await call("player_answer",{token:playerToken,question:q,choice:selected});submission=v;drawChoices();message("Antwort verbindlich gespeichert.",true)});
 function exitPlayer(){if(busy)return;if(playerToken&&!confirm("Testansicht verlassen? Du kannst über den gleichen Link zurückkehren."))return;revision++;playerToken="";state=null;selected="";knownQuestion=null;submission=null;show("leave",false);playerJoin()}
@@ -207,7 +208,7 @@ if(isAdmin)displayAdminLogin();else{
  $('name').value=nickname;$('rememberName').checked=!!nickname;
  const direct=invitation((query.get('code')||'').trim().toUpperCase());
  playerJoin();
- if(direct){playerToken=storage.get(playerKey($('code').value));if(playerToken)poll()}
+ if(direct){playerToken=storage.get(playerKey(invitedRoom));if(playerToken)poll()}
 }
 setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 </script></body></html>
