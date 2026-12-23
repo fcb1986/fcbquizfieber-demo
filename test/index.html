@@ -12,9 +12,14 @@ summary,#preview{font-size:16px;cursor:pointer;padding:12px 0;color:#e3e1ef}#pre
 <main><header><small>Staffel 3 · Test-Arena</small><strong>FCBQuizFieber</strong></header><article id="box"><div class="menu">
 <small>Training · Keine Saisonpunkte</small>
 <h1>Was möchtest du tun?</h1>
-<button class="choice" id="go"><i aria-hidden="true">🎮</i><span>Alleine ausprobieren<em>7 Fragen · 15 Sekunden pro Frage</em></span></button>
+<label for="soloSpeed">Tempo für den Einzeltest</label>
+<select id="soloSpeed" style="display:block;width:100%;margin-top:5px;padding:12px 6px;border:1px solid #ffffff70;border-radius:12px;background:#171824;color:white;font:600 16px system-ui">
+<option value="fast">Schnelltest · 15 Sek. / 5 Sek.</option>
+<option value="real">Originaltempo · 7 Min. / 1 Min.</option>
+</select>
+<button class="choice" id="go"><i aria-hidden="true">🎮</i><span>Alleine ausprobieren<em><span id="soloInfo">7 Fragen · je 15 Sek. · 5 Sek. Pause</span></em></span></button>
 <a class="choice" href="../FCBQuizFieber_LiveTest.html?v=5"><i aria-hidden="true">👥</i><span>Gemeinsam mitspielen<em>Direkt zur aktuellen Testrunde</em></span></a>
-<a class="choice" href="../FCBQuizFieber_LiveTest.html?admin=1"><i aria-hidden="true">🔐</i><span>Quizabend leiten<em>Für Armin und Paul</em></span></a>
+<a class="choice" href="../FCBQuizFieber_LiveTest.html?admin=1"><i aria-hidden="true">🔐</i><span>Quizabend leiten<em>Mehrspieler-Tempo beim Erstellen wählen</em></span></a>
 <hr style="margin:18px 0 6px">
 <details><summary>Solo-Test mit eigenem Namen</summary><label>Dein Quizname <input id="spieler" maxlength="24" placeholder="Optional" style="width:100%;font:inherit;background:#171824;color:white;border:1px solid #999;padding:12px;border-radius:10px"></label><button class="red" onclick="document.getElementById('go').click()">Solo-Test starten</button></details>
 <button id="preview">Siegerbild mit Beispieldaten ansehen</button><div id="previewBox"></div>
@@ -81,7 +86,21 @@ function ceremony(root,phase,totals,solo=false){
 const q=[['Wann wurde der FC Bayern gegründet?','1900','1905','1910',0],['Wer erzielte im Champions-League-Finale 2013 das 2:1 für Bayern?','Thomas Müller','Arjen Robben','Franck Ribéry',1],['In welcher Stadt gewann der FCB 2001 die Champions League?','Madrid','London','Mailand',2],['Welcher Torwart wurde „der Titan“ genannt?','Sepp Maier','Oliver Kahn','Manuel Neuer',1],['Wie viele Bundesliga-Tore erzielte Robert Lewandowski in der Saison 2020/21?','40','42','41',2],['Wer trainierte den FC Bayern beim Triple 2013?','Jupp Heynckes','Pep Guardiola','Louis van Gaal',0],['Gegen wen gewann Bayern 2020 das Champions-League-Finale?','FC Barcelona','Paris Saint-Germain','Olympique Lyon',1]];
 const box=document.getElementById('box'),answers=[];let start,loop,phase='',spieler='Du';document.getElementById('preview').onclick=()=>ceremony(document.getElementById('previewBox'),'finished',[{name:'Alex',points:12},{name:'Chris',points:9},{name:'Sam',points:6}]);
 function result(){clearInterval(loop);let score=q.filter((r,i)=>answers[i]===r[4]).length;box.innerHTML='<small><b>Endstand · Training</b></small><h1>'+score+' von 7 richtig!</h1><p>Deine Antworten bleiben außerhalb der Saisonwertung.</p><div id="preis"></div><ol>'+q.map((r,i)=>'<li>'+r[0]+'<br><b>'+('ABC'[r[4]])+' · '+r[1+r[4]]+'</b><br>'+(answers[i]===r[4]?'✓ Richtig':answers[i]==null?'Keine Antwort':'Deine Wahl war '+('ABC'[answers[i]]))+'</li>').join('')+'</ol><a class="red" href="./">Zurück zur Test-Arena</a>';ceremony(document.getElementById('preis'),'finished',[{name:spieler,points:score}],true);window.scrollTo(0,0)}
-function tick(){let t=(Date.now()-start)/1000;if(t>=135){result();return}let i=Math.floor(t/20),s=t%20,p=s>=15,k=i+'-'+p,r=q[i];if(k!==phase){phase=k;box.innerHTML='<time></time><small><b>'+(p?'Pause':'Frage '+(i+1)+' / 7')+'</b></small><progress max="'+(p?5:15)+'"></progress>'+(p?'<h1>Kurze Pause</h1><p>Gleich geht’s weiter mit Frage '+(i+2)+'.</p>':'<h1>'+r[0]+'</h1>'+r.slice(1,4).map((a,j)=>'<button>'+('ABC'[j])+' · '+a+'</button>').join('')+'<p role="status">Deine erste Antwort zählt.</p>');let buttons=box.querySelectorAll('button');buttons.forEach((b,j)=>b.onclick=()=>{if(answers[i]!=null||Date.now()-start>=i*20000+15000)return;answers[i]=j;buttons.forEach(x=>x.disabled=true);b.className='picked';box.querySelector('p').textContent='Antwort '+('ABC'[j])+' zählt. Auflösung am Schluss.'});window.scrollTo(0,0)}let left=(p?20:15)-s;box.querySelector('time').textContent=Math.ceil(left)+' s';box.querySelector('progress').value=left}
-document.getElementById('go').onclick=()=>{spieler=document.getElementById("spieler").value.trim()||"Du";start=Date.now();loop=setInterval(tick,150);tick()};
+const speedSelect=document.getElementById('soloSpeed');
+const tempos={fast:{question:15,pause:5},real:{question:420,pause:60}};
+let question, pause, cycle;
+function updateTempo(){
+ const real=speedSelect.value==='real';
+ document.getElementById('soloInfo').textContent=real?'7 Fragen · je 7 Min. · 1 Min. Pause':'7 Fragen · je 15 Sek. · 5 Sek. Pause';
+}
+try{if(localStorage.getItem('fcb.test.soloSpeed')==='real')speedSelect.value='real'}catch{}
+speedSelect.onchange=()=>{updateTempo();try{localStorage.setItem('fcb.test.soloSpeed',speedSelect.value)}catch{}};
+updateTempo();
+function clock(seconds){
+ const n=Math.ceil(seconds);
+ return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+}
+function tick(){let t=(Date.now()-start)/1000;if(t>=q.length*cycle-pause){result();return}let i=Math.floor(t/cycle),s=t%cycle,p=s>=question,k=i+'-'+p,r=q[i];if(k!==phase){phase=k;box.innerHTML='<time></time><small><b>'+(p?'Pause':'Frage '+(i+1)+' / 7')+'</b></small><progress max="'+(p?pause:question)+'"></progress>'+(p?'<h1>Kurze Pause</h1><p>Gleich geht’s weiter mit Frage '+(i+2)+'.</p>':'<h1>'+r[0]+'</h1>'+r.slice(1,4).map((a,j)=>'<button>'+('ABC'[j])+' · '+a+'</button>').join('')+'<p role="status">Deine erste Antwort zählt.</p>');let buttons=box.querySelectorAll('button');buttons.forEach((b,j)=>b.onclick=()=>{if(answers[i]!=null||Date.now()-start>=(i*cycle+question)*1000)return;answers[i]=j;buttons.forEach(x=>x.disabled=true);b.className='picked';box.querySelector('p').textContent='Antwort '+('ABC'[j])+' zählt. Auflösung am Schluss.'});window.scrollTo(0,0)}let left=(p?cycle:question)-s;box.querySelector('time').textContent=clock(left);box.querySelector('progress').value=left}
+document.getElementById('go').onclick=()=>{({question,pause}=tempos[speedSelect.value]);cycle=question+pause;spieler=document.getElementById("spieler").value.trim()||"Du";start=Date.now();loop=setInterval(tick,150);tick()};
 </script>
 
