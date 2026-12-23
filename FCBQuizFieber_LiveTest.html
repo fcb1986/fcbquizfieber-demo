@@ -18,10 +18,23 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 #chatForm{display:flex;align-items:stretch;gap:8px;margin:10px 0 6px}
 #chatText{font:inherit;font-size:16px;flex:1;min-width:0;background:#101014;color:white;border:1px solid #686873;border-radius:10px;padding:10px;resize:vertical}
 #chatInfo{font-size:13px;color:#ddd}
+#presence,#people{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#presence{padding:10px 0}
+#people{flex:1;justify-content:flex-start;gap:10px 22px}
+#people span{font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center}
+#people span:before{content:"";height:10px;width:10px;border-radius:50%;background:#999da6}
+#people [data-state=online]:before{background:#48e19b}
+#people [data-state=away]:before{background:#ffcb54}
+#people [data-state=unknown]:before{background:transparent;border:1px solid #999da6}
+@media(max-width:580px){#people{justify-content:space-around;gap:8px}#awayBtn{width:100%}}
 </style></head>
 <body><main>
 <header><div class="brand"><strong>FCBQuizFieber</strong><small>Staffel 3 · Live-Test</small></div><button id="leave" class="secondary small" hidden>Abmelden</button></header>
 <aside id="teamChat" hidden>
+<div id="presence">
+<div id="people" role="status"><span id="whoArmin"></span><span id="whoPauli"></span></div>
+<button type="button" class="secondary small" id="awayBtn">Als abwesend melden</button>
+</div>
 <button class="secondary full" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">💬 Admin-Chat · Armin & Pauli</button>
 <div id="chatPanel" hidden>
 <div id="chatLog" aria-label="Letzte 100 Nachrichten" tabindex="0"></div>
@@ -149,15 +162,61 @@ if(!isAdmin){
  $('returnPlay').onclick=()=>$('desk').close();
  $('desk').onclose=()=>{if(playerToken)poll()};
 }
+function startPresence(token){
+ const tabId=crypto.randomUUID(),button=$('awayBtn');
+ let away=false,last=Date.now(),seq=0,ended=false,previous='';
+ const states={online:'Online',away:'Abwesend',offline:'Offline',unknown:'Unbekannt'};
+ function paint(data){
+  for(const person of ['Armin','Pauli']){
+   const el=$('who'+person),status=data?.[person]||'unknown';
+   if(el.dataset.state!==status){el.dataset.state=status;el.textContent=person+' · '+states[status]}
+  }
+ }
+ function mode(){return document.hidden?'hidden':away||Date.now()-last>=180000?'away':'online'}
+ async function ping(state=mode()){
+  if(ended)return;
+  previous=state;const id=++seq;
+  try{
+   const res=await fetch(API+'/rest/v1/rpc/quiz3_test_heartbeat',{method:'POST',keepalive:true,cache:'no-store',
+    headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({p_tab:tabId,p_state:state,p_seq:id}),signal:AbortSignal.timeout(9000)});
+   if(!res.ok)throw Error();
+   const data=await res.json();if(!ended&&seq===id)paint(data);
+  }catch{if(!ended&&seq===id)paint(null)}
+ }
+ function activity(){last=Date.now();if(mode()!==previous)ping()}
+ function visible(){if(!document.hidden){last=Date.now();paint(null)}ping()}
+ function hidden(){ping('hidden')}
+ function toggle(){away=!away;last=Date.now();button.textContent=away?'Ich bin zurück':'Als abwesend melden';ping()}
+ const events=['pointerdown','keydown','scroll'];
+ for(const ev of events)document.addEventListener(ev,activity,true);
+ document.addEventListener('visibilitychange',visible);
+ window.addEventListener('pagehide',hidden);
+ window.addEventListener('pageshow',visible);
+ window.addEventListener('online',visible);
+ button.textContent='Als abwesend melden';button.onclick=toggle;
+ paint(null);ping();
+ const poll=setInterval(()=>{if(!document.hidden)ping()},12000);
+ return ()=>{
+  if(ended)return;
+  ping('offline');ended=true;clearInterval(poll);button.onclick=null;
+  for(const ev of events)document.removeEventListener(ev,activity,true);
+  document.removeEventListener('visibilitychange',visible);
+  window.removeEventListener('pagehide',hidden);
+  window.removeEventListener('pageshow',visible);
+  window.removeEventListener('online',visible);paint(null);
+ };
+}
 function startTeamChat(name){
  const panel=$('chatPanel'), toggle=$('chatToggle'), log=$('chatLog'), input=$('chatText'), send=$('chatSend'), info=$('chatInfo');
  const label='💬 Admin-Chat · Armin & Pauli', url=API+'/rest/v1/quiz3_test_chat';
  const date=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
  let pending=false,active=true,loading=false,sending=false,latest=null,previous=null,notice='',timer;
  const current=jwt;
+ const endPresence=startPresence(current);
  function update(){send.disabled=sending||!input.value.trim();info.textContent=notice||(sending?'Wird gesendet …':loading&&latest===null?'Chat wird geladen …':'Nur für euch beide · Letzte 100 Nachrichten')}
  function stop(){
-  active=false;clearInterval(timer);document.removeEventListener('visibilitychange',refresh);
+  active=false;endPresence();clearInterval(timer);document.removeEventListener('visibilitychange',refresh);
   $('teamChat').hidden=panel.hidden=true;toggle.setAttribute('aria-expanded','false');
   log.replaceChildren();input.value=info.textContent='';input.readOnly=false;toggle.textContent=label;
   toggle.onclick=input.oninput=$('chatForm').onsubmit=null;
@@ -377,5 +436,6 @@ if(isAdmin)displayAdminLogin();else{
 }
 setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 </script></body></html>
+
 
 
