@@ -9,9 +9,25 @@ main{width:min(760px,100%);margin:auto;padding:20px 14px 40px}header{display:fle
 input,select,button{font:inherit}input,select{width:100%;background:#121215;border:1px solid #4d4b53;border-radius:10px;padding:13px;color:white;min-height:48px}button{border:1px solid transparent;border-radius:11px;background:var(--red);color:white;min-height:48px;padding:12px 16px;font-weight:800;cursor:pointer}button:hover{background:#e11b40}button:disabled{opacity:.48;cursor:default}button.secondary{background:#25252b;border-color:#494950}button.small{font-size:13px;min-height:40px;padding:8px 12px}.full{width:100%;margin-top:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{min-height:20px;margin-top:10px;font-size:14px;color:#ffb1bc;overflow-wrap:anywhere}.status.ok{color:var(--green)}.code{font:800 clamp(18px,5vw,28px)/1.4 ui-monospace,monospace;letter-spacing:1px;overflow-wrap:anywhere}.clock{font-size:clamp(42px,11vw,68px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-2px;line-height:1}.clock.danger{color:#ff677f}.clockrow{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}.progress{height:6px;border-radius:9px;overflow:hidden;background:#32323a;margin-bottom:18px}.progress>div{height:100%;background:var(--red);width:100%;transition:width .18s linear}.questionimg{width:100%;display:block;max-height:52vh;object-fit:contain;background:#101014;border:1px solid var(--line);border-radius:12px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 6px}.choices button{font-size:26px;min-height:68px;background:#28282e;border:2px solid #47474f}.choices button.selected{background:#5b1021;border-color:#ff4263}.choices button.locked{background:#16372a;border-color:var(--green);opacity:1}.choicehint{text-align:center;margin:10px 0;color:var(--muted);font-size:13px}.waiting{padding:24px 4px;text-align:center}.countlarge{font:850 60px/1 system-ui;margin:18px 0;color:#fff}.list{padding:0;margin:8px 0;list-style:none}.list li,.scoreline{padding:11px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #33333a;overflow-wrap:anywhere}.rank{color:#ff8da2;min-width:30px;font-weight:800}.points{font-weight:850;white-space:nowrap;margin-left:auto}.scoreline:last-child,.list li:last-child{border:0}.tag{font-weight:700;color:var(--green);font-size:13px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #39393f}th{color:var(--muted);font-weight:600}.success{color:var(--green)}.wrong{color:#ff91a4}.solution{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.solution:last-child{border:0}footer{text-align:center;font-size:12px;color:var(--muted)}[hidden]{display:none!important}a{color:#ff9caf;overflow-wrap:anywhere}@media(min-width:650px){main{padding:24px}.panel{padding:24px}}
 #rememberLabel{display:flex;align-items:center;gap:10px;min-height:44px;margin:6px 0 0;font-weight:500;cursor:pointer}#rememberName{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--red);flex:none}#roleBtn{margin:0 auto 14px;display:block}#desk{width:min(100%,800px);max-width:100%;height:100dvh;max-height:100%;background:#111114;color:white;border:0;padding:0;margin:auto}#desk[open]{display:flex;flex-direction:column}#desk iframe{width:100%;flex:1;min-height:0;border:0}#desk::backdrop{background:#070710ed}body:has(#desk[open]){overflow:hidden}#liveStrip{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(120deg,#ad0026,#61021d);padding:14px;border:1px solid #ff7593;border-radius:12px;margin-bottom:12px;box-shadow:0 6px 16px #0006;font-size:clamp(17px,5vw,25px);font-weight:800}#stripTime{font-variant-numeric:tabular-nums}
 #prompt{font-size:clamp(20px,5.5vw,29px);line-height:1.28;margin:14px 0;overflow-wrap:anywhere}.choices{grid-template-columns:1fr;margin:12px 0 0}.choices button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;min-height:60px;font-size:clamp(18px,4.7vw,24px);overflow-wrap:anywhere;background:linear-gradient(#333340,#23232e);border:1px solid #676373}.choices button b{flex:0 0 34px;text-align:center;line-height:34px;background:#c40930;border-radius:50%;color:white}.choices button.selected,.choices button.locked{background:linear-gradient(#ffce65,#ff940d);color:#271303;border:1px solid #ffe4a3;box-shadow:0 0 14px #ff940d59;opacity:1}.choices button.selected::after{content:'…';margin-left:auto}.choices button.locked::after{content:'🔒';margin-left:auto;font-size:18px}.choices button:disabled:not(.locked):not(.selected){opacity:.62}.choices button.locked{animation:lit .35s ease-out}@keyframes lit{from{filter:brightness(1.35)}}@media(prefers-reduced-motion:reduce){.choices button.locked{animation:none}}body:has(#questionPanel:not([hidden])) .testnote{display:none}header{flex-wrap:wrap;padding:4px 0 10px;margin-bottom:10px}#roleBtn{margin:0 0 10px auto}#questionPanel{padding:clamp(12px,4vw,22px)}.clock{font-size:clamp(28px,8vw,42px)}.clockrow,.progress{margin-bottom:8px}#retryAnswer{background:#46212b}#imageLoading{font-size:14px}
+#teamChat{margin-bottom:14px}
+#chatPanel{border:1px solid var(--line);border-radius:14px;padding:12px;background:#17171d}
+#chatLog{max-height:min(34dvh,350px);overflow:auto;overscroll-behavior:contain;padding:0 4px}
+#chatLog article{width:fit-content;max-width:90%;background:#32323b;padding:10px 14px;margin:6px 0;border-radius:14px 14px 14px 3px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+#chatLog article.mine{margin-left:auto;background:#84132d;border-radius:14px 14px 3px 14px}
+#chatLog small{display:block;color:#ffdee3;font-size:12px;font-weight:bold;margin-bottom:3px}
+#chatForm{display:flex;align-items:stretch;gap:8px;margin:10px 0 6px}
+#chatText{font:inherit;font-size:16px;flex:1;min-width:0;background:#101014;color:white;border:1px solid #686873;border-radius:10px;padding:10px;resize:vertical}
+#chatInfo{font-size:13px;color:#ddd}
 </style></head>
 <body><main>
 <header><div class="brand"><strong>FCBQuizFieber</strong><small>Staffel 3 · Live-Test</small></div><button id="leave" class="secondary small" hidden>Abmelden</button></header>
+<aside id="teamChat" hidden>
+<button class="secondary full" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">💬 Admin-Chat · Armin & Pauli</button>
+<div id="chatPanel" hidden>
+<div id="chatLog" aria-label="Letzte 100 Nachrichten" tabindex="0"></div>
+<form id="chatForm"><textarea rows="2" maxlength="1000" id="chatText" aria-label="Nachricht" placeholder="Nachricht schreiben …"></textarea><button id="chatSend" disabled>Senden</button></form>
+<div id="chatInfo" role="status"></div>
+</div></aside>
 <div class="testnote">🧪 Testrunde 999 – keine echte Quizrunde. Keine Auswirkungen auf die laufende Staffel.</div>
 <section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="loginBtn">Anmelden</button></form></section>
 <section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button><details id="sampleWrap" style="margin-top:20px"><summary style="cursor:pointer">Siegerehrung testen · Beispieldaten</summary><div id="sampleAward"></div></details></section>
@@ -133,7 +149,75 @@ if(!isAdmin){
  $('returnPlay').onclick=()=>$('desk').close();
  $('desk').onclose=()=>{if(playerToken)poll()};
 }
-function displayAdminLogin(){show('liveStrip',false);show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
+function startTeamChat(name){
+ const panel=$('chatPanel'), toggle=$('chatToggle'), log=$('chatLog'), input=$('chatText'), send=$('chatSend'), info=$('chatInfo');
+ const label='💬 Admin-Chat · Armin & Pauli', url=API+'/rest/v1/quiz3_test_chat';
+ const date=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+ let pending=false,active=true,loading=false,sending=false,latest=null,previous=null,notice='',timer;
+ const current=jwt;
+ function update(){send.disabled=sending||!input.value.trim();info.textContent=notice||(sending?'Wird gesendet …':loading&&latest===null?'Chat wird geladen …':'Nur für euch beide · Letzte 100 Nachrichten')}
+ function stop(){
+  active=false;clearInterval(timer);document.removeEventListener('visibilitychange',refresh);
+  $('teamChat').hidden=panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+  log.replaceChildren();input.value=info.textContent='';input.readOnly=false;toggle.textContent=label;
+  toggle.onclick=input.oninput=$('chatForm').onsubmit=null;
+ }
+ async function request(path,data){
+  const res=await fetch(url+path,{method:data?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(12000),
+   headers:{apikey:KEY,Authorization:'Bearer '+current,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!active)return;
+  if(res.status===401||res.status===403){stop();message('Chat abgemeldet. Bitte erneut anmelden.');return}
+  if(data&&res.status===409)return;
+  if(!res.ok)throw Error();
+  if(!data)return res.json();
+ }
+ async function refresh(){
+  if(loading){pending=true;return}
+  if(!active||document.hidden||current!==jwt)return;
+  const minimal=panel.hidden;loading=true;update();
+  try{
+   const rows=await request('?select=id,created_at,author,body&order=id.desc&limit='+(minimal?1:100));
+   if(!active)return;
+   if(notice.startsWith('Verbindung'))notice='';
+   const id=rows[0]?.id||0;
+   if(minimal&&!panel.hidden){pending=true;return}
+   if(panel.hidden){
+    if(latest!==null&&id>latest&&rows[0].author!==name)toggle.textContent='💬 Admin-Chat · Neue Nachricht';
+   }else if(log.dataset.last!==String(id)){
+    const bottom=!log.childElementCount||log.scrollHeight-log.scrollTop-log.clientHeight<45||rows[0]?.author===name;
+    log.replaceChildren();log.dataset.last=String(id);
+    if(!id)log.textContent='Noch keine Nachrichten. Schreib die erste!';
+    for(const row of rows.reverse()){
+     const bubble=document.createElement('article'), meta=document.createElement('small');
+     if(row.author===name)bubble.className='mine';
+     meta.textContent=row.author+' · '+date.format(new Date(row.created_at));
+     bubble.append(meta,document.createTextNode(row.body));log.append(bubble);
+    }
+    if(bottom)log.scrollTop=log.scrollHeight;
+   }
+   latest=id;
+  }catch{if(active&&!notice)notice='Verbindung unterbrochen. Neuer Versuch folgt automatisch.'}
+  finally{loading=false;if(active){update();if(pending){pending=false;refresh()}}}
+ }
+ $('teamChat').hidden=false;delete log.dataset.last;
+ toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));toggle.textContent=label;
+  if(!panel.hidden){log.scrollTop=log.scrollHeight;refresh()}};
+ input.oninput=()=>{previous=null;notice='';update()};
+ $('chatForm').onsubmit=async e=>{
+  e.preventDefault();const body=input.value.trim();if(sending||!body||!active)return;
+  sending=input.readOnly=true;notice='';update();
+  try{
+   previous=previous||{body,nonce:crypto.randomUUID()};
+   await request('',previous);if(!active)return;
+   input.value='';previous=null;input.readOnly=false;input.focus();await refresh();
+  }catch{notice='Senden nicht bestätigt. Bitte erneut auf Senden tippen.'}
+  finally{if(active){sending=input.readOnly=false;update()}}
+ };
+ timer=setInterval(refresh,4000);document.addEventListener('visibilitychange',refresh);refresh();
+ return stop;
+}
+let stopTeamChat=()=>{};
+function displayAdminLogin(){stopTeamChat();show('liveStrip',false);show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
 function adminHome(){show('liveStrip',false);show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
 const quizNameKey='fcbquiz3-test-nickname';
 let invitedRoom='', discover=false, checking=false;
@@ -246,7 +330,7 @@ async function poll(){
  catch(e){if(snapshot!==revision||busy)return;errorCount++;message(e.message);if(e.status===401){if(isAdmin){jwt="";adminId="";state=null;displayAdminLogin()}else{storage.remove(playerKey(invitedRoom));playerToken="";state=null;playerJoin();if(discover)watchRoom()}}}
  finally{polling=false;renderButtons()}
 }
-$('loginForm').onsubmit=e=>{e.preventDefault();return run(async()=>{message('Anmeldung läuft …',true);const r=await fetch(API+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});const v=await r.json();$("password").value="";if(!r.ok||!v.access_token)throw Error("Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.");jwt=v.access_token;try{const a=await call("admin_login");$("adminName").textContent="Angemeldet als "+a.name;message();adminHome()}catch(e){jwt='';throw e}
+$('loginForm').onsubmit=e=>{e.preventDefault();return run(async()=>{message('Anmeldung läuft …',true);const r=await fetch(API+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});const v=await r.json();$("password").value="";if(!r.ok||!v.access_token)throw Error("Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.");jwt=v.access_token;try{const a=await call("admin_login");$("adminName").textContent="Angemeldet als "+a.name;message();adminHome();stopTeamChat=startTeamChat(a.name)}catch(e){jwt='';throw e}
  if(fromGame){const current=await call('admin_state',{id:fromGame});adminId=current.id;storage.set(roomKey,adminId);setState(current);show('openPlayer',false)}})};
 $("create").onclick=()=>run(async()=>{const v=await call("admin_create",{speed:$("speed").value});adminId=v.id;storage.set(roomKey,adminId);setState(v)});
 $("resume").onclick=()=>run(async()=>{const v=await call("admin_state",{id:storage.get(roomKey)});adminId=v.id;setState(v)});
@@ -293,4 +377,5 @@ if(isAdmin)displayAdminLogin();else{
 }
 setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 </script></body></html>
+
 
