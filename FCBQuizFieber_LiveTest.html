@@ -308,7 +308,7 @@ function invitation(code){
  const direct=/^[A-F0-9]{12}$/.test(code);
  invitedRoom=direct?code:'';
  show('joinForm',direct);
- $('joinHelp').textContent=direct?'Gib deinen Quiznamen ein und tippe auf „Arena betreten“.':'Die Arena ist gerade geschlossen. Sobald Armin oder Paul einen Testraum öffnen, geht es hier automatisch weiter.';
+ $('joinHelp').textContent=direct?'Gib deinen Quiznamen ein und tippe auf „Arena betreten“. Läuft das Quiz schon, steigst du direkt mit der verbleibenden Zeit ein.':'Die Arena ist gerade geschlossen. Sobald Armin oder Paul einen Testraum öffnen, geht es hier automatisch weiter.';
  return direct;
 }
 function saveQuizName(){
@@ -451,7 +451,7 @@ function scheduleMode(){
  const v=$('schedule').value;
  show('fixedTime',v==='fixed');
  $('start').textContent=v==='manual'?'Quiz starten':'Autostart speichern';
- $('startHint').textContent=v==='manual'?'Manueller Start ab einem angemeldeten Spieler.':'Der Test startet auch ohne angemeldete Spieler. Der Beitritt ist bis zum Anpfiff möglich.';
+ $('startHint').textContent=v==='manual'?'Manueller Start ab einem angemeldeten Spieler.':'Der Test startet auch ohne angemeldete Spieler. Einsteigen ist auch während der regulären Fragen und in den Pausen dazwischen möglich.';
  renderButtons();
 }
 $('schedule').onchange=scheduleMode;scheduleMode();
