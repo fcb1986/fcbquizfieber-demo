@@ -63,9 +63,10 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerPreis"></div><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
 <div id="status" class="status" role="status" aria-live="polite"></div><button id="roleBtn" hidden class="secondary small">🔐 Quizleitung</button><dialog id="desk" aria-label="Quizleitung"><button id="returnPlay">← Zurück zum Spiel</button><iframe title="Geschützte Quizleitung" id="adminFrame"></iframe></dialog><footer>❤️🤍 FCBQuizFieber · MIA SAN MIA</footer>
 </main><script>
+function placed(list){let rank=0;return list.map((p,i)=>{if(!i||list[i-1].points!==p.points)rank=i+1;return {...p,rank:p.rank||rank}})}
 function winnerPost(root,list,frame){
- const names=list.slice(0,3).map((p,i)=>['🥇','🥈','🥉'][i]+' '+p.name+' – '+p.points+(p.points===1?' Punkt':' Punkte')).join('\n');
- const post=['❤️🤍 FCBQuizFieber – Staffel 3','🏆 Siegerehrung · Testrunde','🎙️ Armin: „Pauli, wer darf heute ganz nach oben?“','🎙️ Paul: „Der Platz ist reserviert für '+list[0].name+'!“',names,'Herzlichen Glückwunsch! Danke an alle, die mitgeraten haben.','Eure Quizmaster Armin & Paul ❤️🤍','MIA SAN MIA\n#FCBQuizFieber3staffel\n#RotwieblutweißwieschneedasistunserFCB'].join('\n\n');
+ const names=placed(list).filter(p=>p.rank<=3).map(p=>['🥇','🥈','🥉'][p.rank-1]+' '+p.name+' – '+p.points+(p.points===1?' Punkt':' Punkte')).join('\n');
+ const post=['❤️🤍 FCBQuizFieber – Staffel 3','🏆 Siegerehrung · Testrunde','🎙️ Armin: „Pauli, wer darf heute ganz nach oben?“','🎙️ Paul: „Der Platz ist reserviert für '+placed(list).filter(p=>p.rank===1).map(p=>p.name).join(' & ')+'!“',names,'Herzlichen Glückwunsch! Danke an alle, die mitgeraten haben.','Eure Quizmaster Armin & Paul ❤️🤍','MIA SAN MIA\n#FCBQuizFieber3staffel\n#RotwieblutweißwieschneedasistunserFCB'].join('\n\n');
  const preview=document.createElement('button'),copy=document.createElement('button'),field=document.createElement('textarea'),status=document.createElement('p');
  preview.className='secondary full';copy.className='full';
  preview.textContent='👁 Vorschau der Siegerehrung';
@@ -93,8 +94,13 @@ function ceremony(root,phase,totals,solo=false){
  root.replaceChildren();
  if(phase!=='finished'||!totals?.length)return;
  const list=totals.slice().sort((a,b)=>b.points-a.points);
- if(!solo&&list.some((p,i)=>i>0&&i<=3&&p.points===list[i-1].points)){
- root.textContent='Gleichstand auf dem Podest · Die Siegerehrung wartet auf die Entscheidung.';return;
+ if(!solo&&placed(list).some((p,i,a)=>i&&p.rank<=3&&p.rank===a[i-1].rank)){
+  const panel=document.createElement('div');panel.className='panel';
+  const h=document.createElement('h2');h.textContent='🏆 Siegerehrung · Geteilter Platz';panel.append(h);
+  for(const p of placed(list).filter(p=>p.rank<=3)){
+   const row=document.createElement('p');row.textContent=['🥇','🥈','🥉'][p.rank-1]+' '+p.name+' · '+p.points+' P.';panel.append(row)
+  }
+  root.append(panel);if(root.id==='adminPreis')winnerPost(root,list,panel);return;
  }
  const frame=document.createElement('div');
  frame.style.cssText='position:relative;aspect-ratio:1672/941;width:100%;margin:12px auto;overflow:hidden;border-radius:12px;background:#120d16';
@@ -337,7 +343,7 @@ function renderButtons(){
  $("start").disabled=busy||state?.phase!=="lobby"||($('schedule').value==='manual'&&!state?.players?.length);
  $('schedule').disabled=busy;$('berlin').disabled=busy;
  $("stop").disabled=busy;
- const allowed=!busy&&state?.phase==="question"&&countdown()>0&&!submission&&!selected&&knownQuestion===state.question&&(!$('prompt').hidden||!$('questionImage').hidden);
+ const allowed=!state?.spectator&&!busy&&state?.phase==="question"&&countdown()>0&&!submission&&!selected&&knownQuestion===state.question&&(!$('prompt').hidden||!$('questionImage').hidden);
  document.querySelectorAll("[data-choice]").forEach(b=>b.disabled=!allowed);
  $('retryAnswer').disabled=busy||!!submission||countdown()===0;
 }
@@ -345,7 +351,7 @@ function linkFor(code){const url=new URL("https://fcb1986.github.io/fcbquizfiebe
 function ranking(root,totals){
  root.replaceChildren();if(!totals?.length){const p=document.createElement("p");p.className="muted";p.textContent="Noch keine Mitspieler.";root.append(p);return}
  let prev=null,rank=0;
- totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=rank+".";const name=document.createElement("span");name.textContent=v.name;const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
+ totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=(v.rank||rank)+".";const name=document.createElement("span");name.textContent=v.name;const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
 }
 let auditRoom, auditData;
 function drawAudit(){
@@ -437,7 +443,7 @@ function renderAdmin(){
  renderBoard();
  show("adminHome",false);show("room",true);show("adminResults",true);
  const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
- const title=state.phase==='question'?'Frage '+state.question+' von '+state.regular_count:state.phase==='pause'?'Pause nach Frage '+state.question:labels[state.phase];
+ const title=state.question===7&&state.has_decider?'Stichfrage':state.phase==='question'?'Frage '+state.question+' von '+state.regular_count:state.phase==='pause'?'Pause nach Frage '+state.question:labels[state.phase];
  show('liveStrip',true);if($('stripText').textContent!==title)$('stripText').textContent=title;
  $('adminPhase').textContent=state.theme||'Testrunde 999';$("roomTiming").textContent=state.regular_count+" Testfragen · "+state.question_seconds+" Sek. / "+state.pause_seconds+" Sek. Pause";
  $('openPlayer').href=linkFor(state.code)+'&leitung=1';show('openPlayer',state.id!==fromGame);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
@@ -453,7 +459,7 @@ function drawChoices(){document.querySelectorAll("[data-choice]").forEach(b=>{co
 function renderPlayer(){
  show("join",false);show("leave",true);show("waiting",!["question","finished"].includes(state.phase));show("questionPanel",state.phase==="question");show("endPanel",state.phase==="finished");
  if(state.phase==="question"){
- $("questionNumber").textContent="Frage "+state.question+" / "+state.regular_count;
+ $("questionNumber").textContent=state.card?.decider||state.spectator!==undefined?(state.spectator?"Stichfrage · Du schaust zu":"Stichfrage · Du bist dabei"):"Frage "+state.question+" / "+state.regular_count;
  if(knownQuestion!==state.question){
   show('prompt',false);show('choices',false);show('retryAnswer',false);imageGeneration++;
   document.querySelectorAll('[data-choice]').forEach(b=>b.textContent=b.dataset.choice);
@@ -475,8 +481,7 @@ function renderPlayer(){
  knownQuestion=null;selected="";submission=null;imageGeneration++;show("questionImage",false);$("questionImage").removeAttribute("src");
  if(state.phase==="finished"){
  ranking($("playerRanking"),state.totals);ceremony($("playerPreis"),state.phase,state.totals);
- const tied=state.totals?.length>=2&&state.totals[0].points===state.totals[1].points;
- $("tieNote").textContent=tied?"Gleichstand – die Stichfrage folgt in einer späteren Testversion.":"";
+ $("tieNote").textContent="";
  $("solutions").replaceChildren();for(const q of state.solutions||[]){const div=document.createElement("div");div.className="solution";const bold=document.createElement("strong");bold.textContent="Frage "+q.question+": "+q.answer;div.append(bold);if(q.note){const p=document.createElement("p");p.className="muted";p.textContent=q.note;div.append(p)}$("solutions").append(div)}
  }else{
  const data={lobby:["Arena geöffnet","Es geht gleich los!","Hallo "+state.name+"! "+"Die erste Frage erscheint zum Anpfiff automatisch."],countdown:["Anpfiff","Bereit machen!","Die erste Frage erscheint automatisch."],pause:["Kurze Pause","Tief durchatmen!","Die nächste Frage erscheint automatisch."],stopped:["Test beendet","Danke fürs Mitmachen!","Der Quizmaster hat den Test beendet."]}[state.phase];
@@ -538,7 +543,7 @@ function sendFirst(){
  });
 }
 document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
- if(b.disabled||busy||selected||submission||state?.phase!=='question'||countdown()<=0)return;
+ if(state?.spectator||b.disabled||busy||selected||submission||state?.phase!=='question'||countdown()<=0)return;
  selected=b.dataset.choice;return sendFirst();
 });
 $('retryAnswer').onclick=sendFirst;
