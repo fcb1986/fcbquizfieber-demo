@@ -45,7 +45,10 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="loginBtn">Anmelden</button></form></section>
 <section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button><details id="sampleWrap" style="margin-top:20px"><summary style="cursor:pointer">Siegerehrung testen · Beispieldaten</summary><div id="sampleAward"></div></details></section>
 <div id="liveStrip" hidden><span id="stripText" aria-live="polite"></span><span id="stripTime"></span></div><section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><p class="muted">Teilt den Spielerlink mit euren Mitspielern.</p><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
-<section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div id="adminPreis"></div><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Antwortprotokoll</h2><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
+<section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div id="adminPreis"></div><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Kontrollprotokoll</h2>
+<p class="muted">Gesamte Runde · Vergleich der Einzelpunkte mit der Rangliste und eurer Handrechnung. Eure Eingaben gelten nur in diesem Fenster bis zum Neuladen oder Raumwechsel. Sie ändern die Wertung nicht.</p>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Summe</th><th>Rangliste</th><th>Hand</th><th>Vergleich</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+<h3>Antworten nach Eingangszeit</h3><select id="auditFilter" aria-label="Antworten nach Frage filtern"><option value="">Alle Fragen</option></select><p class="muted" id="auditCount"></p><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
 <section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted"><span id="joinHelp" role="status"></span></p><form id="joinForm" hidden><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><label id="rememberLabel"><input type="checkbox" id="rememberName">Quiznamen auf diesem Gerät merken</label><button id="joinBtn" class="full">Arena betreten</button></form></section>
 <section id="waiting" class="panel waiting" hidden><div class="eyebrow" id="waitLabel">Arena geöffnet</div><h1 id="waitTitle">Es geht gleich los!</h1><div id="waitClock" class="countlarge" hidden></div><p id="waitText" class="muted"></p></section>
 <section id="questionPanel" class="panel" hidden><div class="clockrow"><div><div class="eyebrow" id="questionNumber">Frage 1</div><p class="muted">Erster Tipp zählt</p></div><div id="playerClock" class="clock">00:30</div></div><div class="progress"><div id="bar"></div></div><h2 id="prompt" hidden></h2><img id="questionImage" class="questionimg" alt="Original-Fragenbild der Testrunde" hidden><div id="imageLoading" class="muted" style="padding:18px;text-align:center">Fragenbild wird geladen …</div><div class="choices" id="choices"><button type="button" data-choice="A" aria-pressed="false">A</button><button type="button" data-choice="B" aria-pressed="false">B</button><button type="button" data-choice="C" aria-pressed="false">C</button></div><button hidden type="button" class="full" id="retryAnswer">Speichern fehlgeschlagen – erneut versuchen</button></section>
@@ -333,6 +336,47 @@ function ranking(root,totals){
  let prev=null,rank=0;
  totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=rank+".";const name=document.createElement("span");name.textContent=v.name;const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
 }
+let auditRoom, auditData;
+function drawAudit(){
+ const answers=state.answers||[], totals=state.totals||[], filter=$('auditFilter');
+ if(auditRoom!==state.id){auditRoom=state.id;filter.value='';$('auditRows').replaceChildren();auditData=null}
+ const key=JSON.stringify([answers,totals,state.regular_count,filter.value]);
+ if(key===auditData)return;
+ const questions=Array.from(new Set([...Array.from({length:state.regular_count||0},(_,i)=>String(i+1)),...answers.map(a=>String(a.question_index))])).sort((a,b)=>a-b);
+ if(filter.options.length!==questions.length+1||questions.some((n,i)=>filter.options[i+1]?.value!==n)){
+ const old=filter.value;filter.replaceChildren(new Option('Alle Fragen',''),...questions.map(n=>new Option('Frage '+n,n)));filter.value=questions.includes(old)?old:'';
+ }
+ const sums=new Map(), counts=new Map();
+ for(const a of answers)sums.set(a.name,(sums.get(a.name)||0)+Number(a.points));
+ for(const t of totals)counts.set(t.name,(counts.get(t.name)||0)+1);
+ const body=$('auditRows'), existing=new Map(Array.from(body.rows,r=>[r.cells[0].textContent,r]));
+ for(const name of new Set([...counts.keys(),...sums.keys()])){
+ let row=existing.get(name);existing.delete(name);
+ if(!row){
+ row=body.insertRow();row.insertCell().textContent=name;row.insertCell();row.insertCell();
+ const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.min='0';input.placeholder='–';input.style.width='78px';input.setAttribute('aria-label','Handrechnung für '+name);row.insertCell().append(input);row.insertCell();
+ }
+ const sum=sums.get(name)||0, score=totals.find(t=>t.name===name)?.points;
+ row.cells[1].textContent=sum;row.cells[2].textContent=score??'–';
+ const field=row.cells[3].firstChild,out=row.cells[4];
+ field.oninput=()=>{
+ const diff=field.valueAsNumber-Number(score);
+ const msg=counts.get(name)>1?'Name doppelt':score==null?'Gesamt fehlt':sum!==Number(score)?'Summe prüfen':!field.validity.valid?'Eingabe prüfen':field.value===''?'Offen':diff===0?'Stimmt':'Hand '+(diff>0?'+':'')+diff;
+ out.textContent=msg;out.className=msg==='Stimmt'?'success':msg==='Offen'?'muted':'wrong';
+ };field.oninput();
+ }
+ for(const r of existing.values())r.remove();
+ const log=$('log');log.replaceChildren();
+ const rows=answers.filter(a=>!filter.value||String(a.question_index)===filter.value).sort((a,b)=>a.question_index-b.question_index||Date.parse(a.received_at)-Date.parse(b.received_at));
+ $('auditCount').textContent=rows.length+' Antworten · '+rows.filter(a=>a.correct).length+' richtig';
+ for(const a of rows){
+ const tr=log.insertRow(),time=new Date(a.received_at).toLocaleTimeString('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',second:'2-digit',fractionalSecondDigits:3});
+ for(const val of [a.question_index,a.name,a.choice+(a.correct?' ✓':' ✗'),time,a.points])tr.insertCell().textContent=val;
+ tr.cells[2].className=a.correct?'success':'wrong';
+ }
+ auditData=key;
+}
+$('auditFilter').onchange=drawAudit;
 function renderAdmin(){
  show("adminHome",false);show("room",true);show("adminResults",true);
  const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in Kürze",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
@@ -342,8 +386,7 @@ function renderAdmin(){
  $('openPlayer').href=linkFor(state.code);show('openPlayer',state.id!==fromGame);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
  show("adminClockBox",false);show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
  ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
- const log=$("log");log.replaceChildren();
- for(const a of state.answers||[]){const tr=document.createElement("tr");const time=new Date(a.received_at).toLocaleTimeString("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",fractionalSecondDigits:3});for(const val of [a.question_index,a.name,a.choice,time,a.points]){const td=document.createElement("td");td.textContent=val;tr.append(td)}tr.children[2].className=a.correct?"success":"wrong";log.append(tr)}
+ drawAudit();
 }
 function drawChoices(){document.querySelectorAll("[data-choice]").forEach(b=>{const sel=(submission?.choice||selected)===b.dataset.choice;b.classList.toggle("selected",sel&&!submission);b.classList.toggle("locked",sel&&!!submission);b.setAttribute("aria-pressed",String(sel))});
  if(submission||!selected)show('retryAnswer',false);
