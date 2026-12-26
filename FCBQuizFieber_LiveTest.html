@@ -44,7 +44,13 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <div class="testnote">🧪 Testrunde 999 – keine echte Quizrunde. Keine Auswirkungen auf die laufende Staffel.</div>
 <section id="login" class="panel" hidden><div class="eyebrow">Quizmaster</div><h1>Privater Testbereich</h1><p class="muted">Nur freigegebene Quizmaster haben Zugang.</p><form id="loginForm"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required><label for="password">Passwort</label><input id="password" type="password" autocomplete="current-password" required><button class="full" id="loginBtn">Anmelden</button></form></section>
 <section id="adminHome" class="panel" hidden><div class="eyebrow" id="adminName">Quizmaster</div><h1>Live-Test steuern</h1><p class="muted">Verwendet ausschließlich die gespeicherten Testfragen aus Runde 999.</p><label for="speed">Zeit pro Frage / Pause</label><select id="speed"><option value="fast">Schnelltest · 30 Sek. / 10 Sek.</option><option value="real">Originaltempo · 7 Min. / 1 Min.</option></select><button id="create" class="full">+ Testraum erstellen</button><button id="resume" class="secondary full" hidden>Letzten Testraum öffnen</button><details id="sampleWrap" style="margin-top:20px"><summary style="cursor:pointer">Siegerehrung testen · Beispieldaten</summary><div id="sampleAward"></div></details></section>
-<div id="liveStrip" hidden><span id="stripText" aria-live="polite"></span><span id="stripTime"></span></div><section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><p class="muted">Teilt den Spielerlink mit euren Mitspielern.</p><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
+<div id="liveStrip" hidden><span id="stripText" aria-live="polite"></span><span id="stripTime"></span></div><section id="room" class="panel" hidden><div class="eyebrow">Testraum</div><h1 id="adminPhase">Warten auf Mitspieler</h1><p id="roomTiming" class="muted"></p><p class="muted">Teilt den Spielerlink mit euren Mitspielern.</p><button id="copy" class="secondary full">Spielerlink kopieren</button><a id="openPlayer" target="_blank" rel="noopener" class="full" style="display:block;text-align:center">Spieleransicht öffnen</a><p class="muted" id="playerCount" style="margin-top:16px"></p><div id="adminClockBox" style="margin:18px 0" hidden><div class="clock" id="adminClock">–</div></div><div id="planning" style="margin:18px 0">
+<label for="schedule">Anpfiff im Mehrspieler-Test</label>
+<select id="schedule"><option value="manual">Manuell starten</option><option value="30">In 30 Sekunden</option><option value="60">In 1 Minute</option><option value="300">In 5 Minuten</option><option value="fixed">Datum und Uhrzeit festlegen</option></select>
+<div id="fixedTime" hidden><label for="berlin">Datum und Uhrzeit (Berlin)</label><input id="berlin" type="datetime-local" style="min-width:0;max-width:100%"></div>
+<p class="muted" id="startHint"></p></div>
+<p id="planned" role="status" hidden></p>
+<div class="row"><button id="start">Quiz starten</button><button id="stop" class="secondary">Test beenden</button></div><button id="back" class="secondary full" hidden>Neuen Testraum vorbereiten</button></section>
 <section id="adminResults" class="panel" hidden><h2>Live-Auswertung</h2><p class="muted">Nur ihr Quizmaster seht Antworten und Abgabezeiten während des Spiels.</p><div id="adminPreis"></div><div class="list" id="adminRanking"></div><h2 style="margin-top:20px">Kontrollprotokoll</h2>
 <p class="muted">Gesamte Runde · Vergleich der Einzelpunkte mit der Rangliste und eurer Handrechnung. Eure Eingaben gelten nur in diesem Fenster bis zum Neuladen oder Raumwechsel. Sie ändern die Wertung nicht.</p>
 <div class="tablewrap"><table><thead><tr><th>Name</th><th>Summe</th><th>Rangliste</th><th>Hand</th><th>Vergleich</th></tr></thead><tbody id="auditRows"></tbody></table></div>
@@ -280,7 +286,7 @@ function startTeamChat(name){
 }
 let stopTeamChat=()=>{};
 function displayAdminLogin(){stopTeamChat();show('liveStrip',false);show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
-function adminHome(){show('liveStrip',false);show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
+function adminHome(){$('schedule').value='manual';$('berlin').value='';scheduleMode();show('liveStrip',false);show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
 const quizNameKey='fcbquiz3-test-nickname';
 let invitedRoom='', discover=false, checking=false;
 async function findRoom(){
@@ -317,14 +323,17 @@ function playerJoin(){if(!playerToken&&$('adminFrame').hasAttribute('src')){$('d
 function setState(v){state=v;clockBase=v.server_now;clockStamp=performance.now();if(isAdmin)renderAdmin();else renderPlayer();tick()}
 function countdown(){return state?.deadline?Math.max(0,Math.ceil((state.deadline-clockBase-(performance.now()-clockStamp))/1000)):0}
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+let checkedDeadline=0;
 function tick(){
- if(!state)return;const n=countdown(),text=fmt(n);
- $("playerClock").textContent=text;$('adminClock').textContent=text;if(isAdmin)$('stripTime').textContent=state.deadline?text:'';$("waitClock").textContent=state.phase==="countdown"?String(n):text;
+ if(!state)return;const n=countdown(),text=n>=3600?Math.floor(n/3600)+':'+fmt(n%3600):fmt(n);
+ if(state.phase==='countdown'&&n===0&&!busy&&!polling&&checkedDeadline!==state.deadline){checkedDeadline=state.deadline;poll()}
+ $("playerClock").textContent=text;$('adminClock').textContent=text;if(isAdmin)$('stripTime').textContent=state.deadline?text:'';$("waitClock").textContent=state.phase==="countdown"&&n<=10?String(n):text;
  $("playerClock").classList.toggle("danger",n<=10);$("bar").style.width=Math.min(100,n/(state.question_seconds||30)*100)+"%";renderButtons();
 }
 function renderButtons(){
  $('loginBtn').disabled=busy;$("joinBtn").disabled=busy;$("create").disabled=busy;$("resume").disabled=busy;
- $("start").disabled=busy||state?.phase!=="lobby"||!state?.players?.length;
+ $("start").disabled=busy||state?.phase!=="lobby"||($('schedule').value==='manual'&&!state?.players?.length);
+ $('schedule').disabled=busy;$('berlin').disabled=busy;
  $("stop").disabled=busy;
  const allowed=!busy&&state?.phase==="question"&&countdown()>0&&!submission&&!selected&&knownQuestion===state.question&&(!$('prompt').hidden||!$('questionImage').hidden);
  document.querySelectorAll("[data-choice]").forEach(b=>b.disabled=!allowed);
@@ -379,12 +388,14 @@ function drawAudit(){
 $('auditFilter').onchange=drawAudit;
 function renderAdmin(){
  show("adminHome",false);show("room",true);show("adminResults",true);
- const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in Kürze",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
+ const labels={lobby:"Warten auf Mitspieler",countdown:"Anpfiff in",question:"Frage "+state.question+" / "+state.regular_count,pause:"Kurze Pause",finished:"Test abgeschlossen",stopped:"Test beendet"};
  const title=state.phase==='question'?'Frage '+state.question+' von '+state.regular_count:state.phase==='pause'?'Pause nach Frage '+state.question:labels[state.phase];
  show('liveStrip',true);if($('stripText').textContent!==title)$('stripText').textContent=title;
  $('adminPhase').textContent=state.theme||'Testrunde 999';$("roomTiming").textContent=state.regular_count+" Testfragen · "+state.question_seconds+" Sek. / "+state.pause_seconds+" Sek. Pause";
  $('openPlayer').href=linkFor(state.code);show('openPlayer',state.id!==fromGame);$("playerCount").textContent=(state.players?.length||0)+" angemeldet";
- show("adminClockBox",false);show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
+ show("adminClockBox",false);
+ show('planning',state.phase==='lobby');show('planned',state.phase==='countdown');
+ if(state.phase==='countdown')$('planned').textContent='Anpfiff am '+new Date(state.deadline).toLocaleString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'medium'})+' Uhr (Berlin). Du kannst das Fenster schließen. „Test beenden“ bricht den Start ab.';show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
  ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
  drawAudit();
 }
@@ -436,7 +447,25 @@ $('loginForm').onsubmit=e=>{e.preventDefault();return run(async()=>{message('Anm
  if(fromGame){const current=await call('admin_state',{id:fromGame});adminId=current.id;storage.set(roomKey,adminId);setState(current);show('openPlayer',false)}})};
 $("create").onclick=()=>run(async()=>{const v=await call("admin_create",{speed:$("speed").value});adminId=v.id;storage.set(roomKey,adminId);setState(v)});
 $("resume").onclick=()=>run(async()=>{const v=await call("admin_state",{id:storage.get(roomKey)});adminId=v.id;setState(v)});
-$("start").onclick=()=>run(async()=>{if(!confirm("Testrunde jetzt starten?"))return;setState(await call("admin_start",{id:adminId}))});
+function scheduleMode(){
+ const v=$('schedule').value;
+ show('fixedTime',v==='fixed');
+ $('start').textContent=v==='manual'?'Quiz starten':'Autostart speichern';
+ $('startHint').textContent=v==='manual'?'Manueller Start ab einem angemeldeten Spieler.':'Der Test startet auch ohne angemeldete Spieler. Der Beitritt ist bis zum Anpfiff möglich.';
+ renderButtons();
+}
+$('schedule').onchange=scheduleMode;scheduleMode();
+$('start').onclick=()=>run(async()=>{
+ const mode=$('schedule').value, berlin=$('berlin').value;
+ if(mode==='manual'){
+  if(confirm('Testrunde jetzt starten?'))setState(await call('admin_start',{id:adminId}));
+  return;
+ }
+ if(mode==='fixed'&&!berlin)throw Error('Bitte Datum und Uhrzeit wählen.');
+ const when=mode==='fixed'?berlin.replace('T',' ')+' Uhr (Berlin)':$('schedule').selectedOptions[0].textContent;
+ if(!confirm('Autostart speichern? '+when))return;
+ setState(await call('admin_schedule',{id:adminId,...(mode==='fixed'?{berlin}:{delay:Number(mode)})}));
+});
 $("stop").onclick=()=>run(async()=>{if(!confirm("Diesen Test wirklich beenden?"))return;setState(await call("admin_stop",{id:adminId}))});
 $("back").onclick=()=>{revision++;adminId="";state=null;adminHome()};
 $("copy").onclick=async()=>{if(!state)return;try{await navigator.clipboard.writeText(linkFor(state.code));message("Spielerlink kopiert. Du kannst ihn jetzt verschicken.",true)}catch{message("Bitte den Link über „Spieleransicht öffnen“ kopieren.")}};
