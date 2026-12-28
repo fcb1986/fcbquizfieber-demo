@@ -1,6 +1,7 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>FCBQuizFieber · Privat</title><style>*{box-sizing:border-box}body{margin:0;color:white;background:#100f12;font:17px system-ui}form{margin:9vh auto;padding:24px;width:min(94%,420px);background:#201f24;border-radius:20px}input,button{display:block;width:100%;margin:7px 0 18px;font:inherit;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:white}button{background:#bd0029;font-weight:bold;cursor:pointer}small,output{color:#ffa3b3}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}#out{width:auto;margin:4px 10px 0 auto;padding:7px 15px}h1{font-size:26px}[hidden]{display:none}#desk{position:absolute;top:4px;left:10px;padding:8px 12px;border:1px solid #555;border-radius:10px;background:#28272d;color:white;text-decoration:none;font-weight:bold}#out[hidden] + #desk{display:none}#swap{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:auto;margin:0;padding:8px 10px}#desk[hidden],#swap[hidden],iframe[hidden]{display:none!important}@media(max-width:500px){#desk,#out,#swap{font-size:13px;padding:8px 5px}#desk{left:3px}#out{margin-right:3px}#swap{left:54%}}</style>
 <form method="post"><small>FCBQuizFieber</small><h1>Privater Testbereich</h1><p>Mit deinem Quizmaster-Konto anmelden.</p><label>E-Mail<input type="email" autocomplete="username" required></label><label>Passwort<input type="password" autocomplete="current-password" required></label><button>Anmelden</button><output role="status"></output></form><button id="out" hidden>Abmelden</button><a id="desk" href="./FCBQuizFieber_LiveTest.html?admin=1" target="_blank" rel="noopener noreferrer" aria-label="Quizleitung für den Mehrspieler-Test in neuem Tab öffnen">🔐 Quizleitung ↗</a>
 <button id="swap" hidden>Ablaufprobe</button>
+<div id="connection" role="status" hidden style="padding:8px;text-align:center;background:#542037">Verbindung unterbrochen. Die Anmeldung wird erneut geprüft.</div>
 <script>
 const api="https://tatmeufzskyfwvdvtpym.supabase.co",key="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr",form=document.forms[0],out=document.querySelector('#out'),msg=document.querySelector('output');let frame,limit;
 const swap=document.querySelector('#swap'),desk=document.querySelector('#desk');
@@ -8,9 +9,69 @@ let runFrame=null,auth=null,epoch=0;
 function resetRun(){
  epoch++;auth=null;runFrame?.remove();runFrame=null;swap.hidden=true;swap.disabled=false;swap.textContent='Ablaufprobe';desk.hidden=false
 }
-async function rpc(args){
+let refreshKey='',expires=0,due=0,until=0,pending=null,retry=0,wakeTimer;
+const banner=document.getElementById('connection');
+function schedule(ms){
+ clearTimeout(wakeTimer);
+ wakeTimer=setTimeout(check,Math.max(100,ms))
+}
+function adopt(s){
+ if(!s.access_token||!s.refresh_token||!(Number(s.expires_in)>0))throw Error('session');
+ const ttl=s.expires_in*1000;
+ auth=s.access_token;refreshKey=s.refresh_token;expires=Date.now()+ttl;
+ due=expires-Math.min(300000,ttl/3);retry=0;
+ banner.hidden=true;schedule(due-Date.now())
+}
+function endSession(reason){
+ const token=auth;
+ clearTimeout(wakeTimer);refreshKey='';pending=null;expires=due=until=retry=0;banner.hidden=true;
+ closeView();msg.textContent=reason||'';
+ if(token)fetch(api+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+token},cache:'no-store',keepalive:true}).catch(()=>{})
+}
+function check(){
+ if(!auth)return;
+ if(Date.now()>=until){endSession('Die private Sitzung ist beendet. Bitte erneut anmelden.');return}
+ if(Date.now()>=due)renew();else schedule(due-Date.now())
+}
+function renew(){
+ if(pending)return pending;
+ if(!auth||!refreshKey)return Promise.resolve(false);
+ const gen=epoch;
+ pending=(async()=>{
+ try{
+ const response=await fetch(api+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({refresh_token:refreshKey}),signal:AbortSignal.timeout(12000)});
+ if(epoch!==gen)return false;
+ if([400,401,403].includes(response.status)){endSession('Bitte erneut anmelden.');return false}
+ if(!response.ok)throw Error('offline');
+ const data=await response.json();
+ if(gen!==epoch)return false;
+ adopt(data);return true
+ }catch{
+ if(gen!==epoch)return false;
+ if(Date.now()>=expires){endSession('Sitzung abgelaufen. Bitte bei bestehender Verbindung erneut anmelden.');return false}
+ const delay=Math.min(30000,2000*2**Math.min(retry++,4),expires-Date.now());
+ due=Date.now()+delay;banner.hidden=false;schedule(delay);return false
+ }finally{if(gen===epoch)pending=null}
+ })();
+ return pending
+}
+window.addEventListener('online',()=>{if(retry)due=0;check()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+window.addEventListener('pageshow',check);
+async function rpc(args,again=true){
+ const gen=epoch;
+ check();
+ if(pending&&Date.now()>=expires-15000)await pending;
+ if(gen!==epoch||!auth||Date.now()>=expires)throw Error('Bitte neu anmelden.');
+ const sent=auth;
  const res=await fetch(api+'/rest/v1/rpc/quiz3_private_run',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+auth,'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(args),signal:AbortSignal.timeout(10500)});
- if(res.status===401||res.status===403){throw new Error('Bitte neu anmelden.')}
+ if(gen!==epoch)throw Error('Sitzung beendet.');
+ if(res.status===401&&again){
+ const renewed=auth!==sent||await renew();
+ if(renewed&&epoch===gen)return rpc(args,false);
+ throw Error('Verbindung zur Anmeldung unterbrochen.')
+ }
+ if(res.status===401||res.status===403){endSession('Bitte erneut anmelden.');throw Error('Bitte neu anmelden.')}
  if(!res.ok){
  const info=await res.json().catch(()=>({}));
  throw new Error(['Probe schon vorhanden','Bitte künftigen Donnerstag wählen','Raum gewechselt','Testkarten unvollständig','Test 999 nicht freigegeben'].includes(info.message)?info.message:'Verbindung zur Probe fehlgeschlagen.')
@@ -38,11 +99,11 @@ window.addEventListener('message',async e=>{
  try{reply.state=await rpc(args)}catch(err){reply.error=err.name==='Error'?err.message:'Verbindung unterbrochen. Versuche es erneut.'}
  if(target===runFrame?.contentWindow)target.postMessage(reply,'*')
 });
-function closeView(){resetRun();clearTimeout(limit);frame?.remove();frame=null;form.hidden=false;out.hidden=true;msg.textContent='';form.reset()}out.onclick=closeView;window.addEventListener('pagehide',closeView);
-form.onsubmit=async e=>{e.preventDefault();form[2].disabled=true;msg.textContent='Anmeldung läuft …';
+function closeView(){resetRun();clearTimeout(limit);frame?.remove();frame=null;form.hidden=false;out.hidden=true;msg.textContent='';form.reset()}out.onclick=()=>endSession();window.addEventListener('pagehide',()=>endSession());
+form.onsubmit=async e=>{e.preventDefault();const gen=++epoch;form[2].disabled=true;msg.textContent='Anmeldung läuft …';
 try{const r=await fetch(api+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:form[0].value.trim(),password:form[1].value}),cache:'no-store'});if(!r.ok){msg.textContent='Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.';return}
 const session=await r.json();const res=await fetch(api+'/functions/v1/quiz3-probe',{method:'POST',headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});if(!res.ok){msg.textContent=res.status===403?'Für dieses Konto ist kein Zugriff freigegeben.':'Zugang konnte nicht geprüft werden.';return}
-const data=await res.json();frame=document.createElement('iframe');frame.title='Private Probe';frame.setAttribute('sandbox','allow-scripts');frame.srcdoc=data.html;auth=session.access_token;swap.hidden=false;form.hidden=true;out.hidden=false;document.body.append(frame);limit=setTimeout(closeView,Math.min(3600,session.expires_in||3600)*1000)
+const data=await res.json();if(gen!==epoch)return;until=Date.now()+10800000;adopt(session);frame=document.createElement('iframe');frame.title='Private Probe';frame.setAttribute('sandbox','allow-scripts');frame.srcdoc=data.html;swap.hidden=false;form.hidden=true;out.hidden=false;document.body.append(frame);limit=setTimeout(check,10800000)
 }catch{msg.textContent='Verbindung fehlgeschlagen. Bitte erneut versuchen.'}finally{form[1].value='';form[2].disabled=false}};
 </script></html>
 
