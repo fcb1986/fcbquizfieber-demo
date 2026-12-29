@@ -1,13 +1,49 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>FCBQuizFieber · Privat</title><style>*{box-sizing:border-box}body{margin:0;color:white;background:#100f12;font:17px system-ui}form{margin:9vh auto;padding:24px;width:min(94%,420px);background:#201f24;border-radius:20px}input,button{display:block;width:100%;margin:7px 0 18px;font:inherit;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:white}button{background:#bd0029;font-weight:bold;cursor:pointer}small,output{color:#ffa3b3}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}#out{width:auto;margin:4px 10px 0 auto;padding:7px 15px}h1{font-size:26px}[hidden]{display:none}#desk{position:absolute;top:4px;left:10px;padding:8px 12px;border:1px solid #555;border-radius:10px;background:#28272d;color:white;text-decoration:none;font-weight:bold}#out[hidden] + #desk{display:none}#swap{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:auto;margin:0;padding:8px 10px}#desk[hidden],#swap[hidden],iframe[hidden]{display:none!important}@media(max-width:500px){#desk,#out,#swap{font-size:13px;padding:8px 5px}#desk{left:3px}#out{margin-right:3px}#swap{left:54%}}</style>
-<form method="post"><small>FCBQuizFieber</small><h1>Privater Testbereich</h1><p>Mit deinem Quizmaster-Konto anmelden.</p><label>E-Mail<input type="email" autocomplete="username" required></label><label>Passwort<input type="password" autocomplete="current-password" required></label><button>Anmelden</button><output role="status"></output></form><button id="out" hidden>Abmelden</button><a id="desk" href="./FCBQuizFieber_LiveTest.html?admin=1" target="_blank" rel="noopener noreferrer" aria-label="Quizleitung für den Mehrspieler-Test in neuem Tab öffnen">🔐 Quizleitung ↗</a>
-<button id="swap" hidden>Ablaufprobe</button>
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>FCBQuizFieber · Privat</title><style>*{box-sizing:border-box}body{margin:0;color:white;background:#100f12;font:17px system-ui}form{margin:9vh auto;padding:24px;width:min(94%,420px);background:#201f24;border-radius:20px}input,button{display:block;width:100%;margin:7px 0 18px;font:inherit;padding:12px;border-radius:10px;border:1px solid #555;background:#111;color:white}button{background:#bd0029;font-weight:bold;cursor:pointer}small,output{color:#ffa3b3}iframe{border:0;width:100%;height:calc(100dvh - 52px);display:block}
+[hidden]{display:none!important} :root{color-scheme:dark}
+nav,main{max-width:740px;margin:auto}
+nav{display:flex;align-items:center;height:52px;gap:8px;padding:0 10px}
+nav button{width:auto;margin:0;padding:8px;font-size:14px}
+#out{margin-left:auto}nav strong{border-left:5px solid #d40031;padding-left:9px;font-size:14px}
+main{text-align:center;background:linear-gradient(#430b1a,#100f12 55%);padding-bottom:26px}
+img{display:block;width:100%;height:auto}
+section{margin:auto;padding:0 14px;max-width:520px}
+h1{font-size:clamp(21px,5vw,26px);line-height:1.15}
+p{font-size:15px;color:#ddd}
+button,a{touch-action:manipulation}
+section button,summary,a{margin:9px 0;padding:12px;border-radius:12px;font-weight:700}
+summary,a,#swap,#quick{background:#24232a;border:1px solid #49484d;cursor:pointer}
+a{display:block;color:white;text-decoration:none}
+footer{margin-top:18px;border-top:1px solid #444;padding-top:8px;font-size:15px}
+details p{color:#ffabbc}button:disabled{opacity:.6}
+</style>
+<form method="post"><small>FCBQuizFieber</small><h1>Privater Testbereich</h1><p>Mit deinem Quizmaster-Konto anmelden.</p><label>E-Mail<input type="email" autocomplete="username" required></label><label>Passwort<input type="password" autocomplete="current-password" required></label><button>Anmelden</button><output role="status"></output></form>
+<nav hidden id="bar"><strong id="who">Private Probe</strong><button hidden id="swap">Zur Startseite</button><button id="out">Abmelden</button></nav>
+<main id="home" hidden>
+<img id="picture" width="1536" height="864" alt="Armin und Pauli im FCBQuizFieber-Studio">
+<section>
+<h1>Herzlich willkommen im<br>FCBQuizFieber-Studio</h1>
+<p id="status" role="status"></p>
+<button id="enter">Studio öffnen</button>
+<div id="options" hidden>
+<button id="quick">Schnelltest starten · 3 Min. 30 Sek.</button>
+<details id="planner"><summary>Quizabend planen</summary>
+<p>Private Probe für euch beide · Deutsche Zeit</p>
+<label>Donnerstag<input type="date" id="day" required></label>
+<button id="plan">Für 20 Uhr einplanen</button></details>
+</div>
+<footer><a id="desk" target="_blank" rel="noopener noreferrer">Quizleitung öffnen ↗</a>
+<a id="manage" target="_blank" rel="noopener noreferrer">Quizverwaltung öffnen ↗</a></footer>
+</section></main>
 <div id="connection" role="status" hidden style="padding:8px;text-align:center;background:#542037">Verbindung unterbrochen. Die Anmeldung wird erneut geprüft.</div>
 <script>
-const api="https://tatmeufzskyfwvdvtpym.supabase.co",key="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr",form=document.forms[0],out=document.querySelector('#out'),msg=document.querySelector('output');let frame,limit;
-const swap=document.querySelector('#swap'),desk=document.querySelector('#desk');
+const api="https://tatmeufzskyfwvdvtpym.supabase.co",key="sb_publishable_I_VObJVSMuwpLqgCY5b3WA_O8hMNayr",form=document.forms[0],out=document.querySelector('#out'),msg=document.querySelector('output');let limit;
+const el=id=>document.getElementById(id);
 let runFrame=null,auth=null,epoch=0;
 function resetRun(){
- epoch++;auth=null;runFrame?.remove();runFrame=null;swap.hidden=true;swap.disabled=false;swap.textContent='Ablaufprobe';desk.hidden=false
+ epoch++;auth=null;runFrame?.remove();runFrame=null;
+ el('home').hidden=el('bar').hidden=el('options').hidden=el('swap').hidden=true;
+ el('picture').removeAttribute('src');el('desk').removeAttribute('href');el('manage').removeAttribute('href');
+ el('day').value='';el('planner').open=false;el('who').textContent='Private Probe';el('status').textContent=''
 }
 let refreshKey='',expires=0,due=0,until=0,pending=null,retry=0,wakeTimer;
 const banner=document.getElementById('connection');
@@ -78,18 +114,47 @@ async function rpc(args,again=true){
  }
  return res.json()
 }
-swap.onclick=async()=>{
- if(!auth||!frame)return;
- if(runFrame){runFrame.remove();runFrame=null;frame.hidden=false;swap.textContent='Ablaufprobe';desk.hidden=false;return}
- const gen=epoch;swap.disabled=true;
+
+function busy(value){
+ for(const id of ['quick','plan','enter','day'])el(id).disabled=value
+}
+async function showHome(){
+ const gen=epoch;
+ runFrame?.remove();runFrame=null;
+ el('swap').hidden=el('options').hidden=true;
+ el('planner').open=false;el('home').hidden=el('who').hidden=false;
+ busy(true);el('status').textContent='Runde 999 wird geprüft …';
+ try{
+ const state=await rpc({op:'read'});
+ if(epoch!==gen)return;
+ const idle=state.phase==='idle';
+ el('options').hidden=!idle;
+ el('day').value=state.suggested||'';
+ el('status').textContent=idle?'Runde 999 · Nur Testpunkte':'Runde 999 · Gemeinsame Probe öffnen'
+ }catch{if(epoch===gen)el('status').textContent='Status nicht verfügbar. Bitte Studio öffnen.'}
+ finally{if(epoch===gen)busy(false)}
+}
+el('swap').onclick=showHome;
+async function enter(action){
+ const gen=epoch;
+ busy(true);el('status').textContent='Studio wird geladen …';
  try{
  const view=await rpc({op:'view'});
+ if(gen!==epoch)return;
+ if(!view?.html)throw Error('Studio nicht verfügbar.');
+ if(action)await rpc(action);
  if(gen!==epoch||!auth)return;
- if(!view.html)throw new Error('Probe nicht verfügbar.');
  runFrame=document.createElement('iframe');runFrame.title='Private Ablaufprobe';runFrame.setAttribute('sandbox','allow-scripts');
- runFrame.srcdoc=view.html;frame.hidden=true;desk.hidden=true;swap.textContent='Zum Studio';document.body.append(runFrame)
- }catch(e){if(gen===epoch)swap.textContent='Erneut versuchen'}finally{swap.disabled=false}
-};
+ runFrame.srcdoc=view.html;el('home').hidden=el('who').hidden=true;el('swap').hidden=false;document.body.append(runFrame)
+ }catch(e){if(gen===epoch){
+ el('status').textContent=e.name==='Error'?e.message:'Verbindung unterbrochen. Bitte Studio öffnen.';
+ if(e.message==='Probe schon vorhanden')el('options').hidden=true;
+ }}
+ finally{if(epoch===gen)busy(false)}
+}
+el('enter').onclick=()=>enter();
+el('quick').onclick=()=>enter({op:'quick'});
+el('plan').onclick=()=>{if(el('day').reportValidity())enter({op:'plan',play_day:el('day').value})};
 window.addEventListener('message',async e=>{
  const target=runFrame?.contentWindow;
  if(!target||target!==e.source||!auth||e.data?.kind!=='run')return;
@@ -99,11 +164,21 @@ window.addEventListener('message',async e=>{
  try{reply.state=await rpc(args)}catch(err){reply.error=err.name==='Error'?err.message:'Verbindung unterbrochen. Versuche es erneut.'}
  if(target===runFrame?.contentWindow)target.postMessage(reply,'*')
 });
-function closeView(){resetRun();clearTimeout(limit);frame?.remove();frame=null;form.hidden=false;out.hidden=true;msg.textContent='';form.reset()}out.onclick=()=>endSession();window.addEventListener('pagehide',()=>endSession());
-form.onsubmit=async e=>{e.preventDefault();const gen=++epoch;form[2].disabled=true;msg.textContent='Anmeldung läuft …';
-try{const r=await fetch(api+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:form[0].value.trim(),password:form[1].value}),cache:'no-store'});if(!r.ok){msg.textContent='Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.';return}
-const session=await r.json();const res=await fetch(api+'/functions/v1/quiz3-probe',{method:'POST',headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});if(!res.ok){msg.textContent=res.status===403?'Für dieses Konto ist kein Zugriff freigegeben.':'Zugang konnte nicht geprüft werden.';return}
-const data=await res.json();if(gen!==epoch)return;until=Date.now()+10800000;adopt(session);frame=document.createElement('iframe');frame.title='Private Probe';frame.setAttribute('sandbox','allow-scripts');frame.srcdoc=data.html;swap.hidden=false;form.hidden=true;out.hidden=false;document.body.append(frame);limit=setTimeout(check,10800000)
-}catch{msg.textContent='Verbindung fehlgeschlagen. Bitte erneut versuchen.'}finally{form[1].value='';form[2].disabled=false}};
-</script></html>
 
+function closeView(){resetRun();clearTimeout(limit);form.hidden=false;msg.textContent='';form.reset();form[2].disabled=false}
+out.onclick=()=>endSession();window.addEventListener('pagehide',()=>endSession());
+form.onsubmit=async e=>{e.preventDefault();const gen=++epoch;form[2].disabled=true;msg.textContent='Anmeldung läuft …';
+try{const r=await fetch(api+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:form[0].value.trim(),password:form[1].value}),cache:'no-store'});if(gen!==epoch)return;if(!r.ok){msg.textContent='Anmeldung fehlgeschlagen. Bitte Zugangsdaten prüfen.';return}
+
+const session=await r.json();if(gen!==epoch)return;
+until=Date.now()+10800000;adopt(session);limit=setTimeout(check,10800000);
+const art=await rpc({op:'read',pick:'master',num:0});
+if(gen!==epoch)return;
+if(!art?.data||!art.last)throw Error('Studio');
+el('picture').src='data:image/webp;base64,'+art.data;
+el('desk').href='./FCBQuizFieber_LiveTest.html?admin=1';
+el('manage').href='./FCBQuizFieber_Admin_Staffel3.html';
+form.hidden=true;el('bar').hidden=false;await showHome()
+}catch{if(gen===epoch)endSession('Studio konnte nicht geladen werden. Bitte erneut anmelden.')}
+finally{if(gen===epoch){form[1].value='';form[2].disabled=false}}};
+</script></html>
