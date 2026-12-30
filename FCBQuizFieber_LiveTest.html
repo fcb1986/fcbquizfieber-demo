@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j9Q2iWskRmzRj+Tn9lOzzj2/R+sxQhNVxbWcXE7yLF0='; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src https://tatmeufzskyfwvdvtpym.supabase.co; img-src 'self' data: blob: https://tatmeufzskyfwvdvtpym.supabase.co; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>FCBQuizFieber · Live-Test</title>
+<head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i/yPgl6xnrfwLu/qh2DcdzilFqrPDThshbgSoeZxoY8='; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src https://tatmeufzskyfwvdvtpym.supabase.co; img-src 'self' data: blob: https://tatmeufzskyfwvdvtpym.supabase.co; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>FCBQuizFieber · Live-Test</title>
 <style>
 :root{color-scheme:dark;--red:#d20b32;--red2:#a90025;--panel:#1b1b20;--line:#39393f;--muted:#b4b1bb;--green:#76d6a5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#390b19 0,transparent 46%),#111114;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f4f6;min-height:100vh}
@@ -57,10 +57,7 @@ input,select,button{font:inherit}input,select{width:100%;background:#121215;bord
 <p class="muted">Gesamte Runde · Vergleich der Einzelpunkte mit der Rangliste und eurer Handrechnung. Eure Eingaben gelten nur in diesem Fenster bis zum Neuladen oder Raumwechsel. Sie ändern die Wertung nicht.</p>
 <div class="tablewrap"><table><thead><tr><th>Name</th><th>Summe</th><th>Rangliste</th><th>Hand</th><th>Vergleich</th></tr></thead><tbody id="auditRows"></tbody></table></div>
 <h3>Fragen und Antworten</h3><select id="auditFilter" aria-label="Antworten nach Frage filtern"><option value="">Alle Fragen</option></select><p class="muted" id="auditCount"></p><div class="tablewrap"><table><thead><tr><th>Frage</th><th>Name</th><th>Antwort</th><th>Abgabe¹</th><th>Punkte</th></tr></thead><tbody id="log"></tbody></table></div><p class="muted" style="margin-top:10px">¹ Uhrzeit des Datenbankservers, angezeigt in Berlin.</p></section>
-<section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted"><span id="joinHelp" role="status"></span></p><form id="joinForm" hidden><label for="name">Dein Facebook-Name</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><label id="rememberLabel"><input type="checkbox" id="rememberName">Namen auf diesem Gerät merken</label>
-<label for="fbProfile">Facebook-Profillink (freiwillig)</label>
-<input id="fbProfile" inputmode="url" autocomplete="off" maxlength="1024" placeholder="https://www.facebook.com/…" aria-describedby="fbHelp">
-<p id="fbHelp" class="muted">Nur Armin und Pauli können den Link zur Zuordnung in dieser Testrunde sehen. Ohne Link kannst du genauso mitspielen.</p><button id="joinBtn" class="full">Arena betreten</button></form></section>
+<section id="join" class="panel" hidden><div class="eyebrow">Mitspielen</div><h1>Willkommen in der Arena!</h1><p class="muted"><span id="joinHelp" role="status"></span></p><form id="joinForm" hidden><label for="name">Dein Quizname</label><input id="name" maxlength="40" minlength="2" autocomplete="nickname" required><label id="rememberLabel"><input type="checkbox" id="rememberName">Quiznamen auf diesem Gerät merken</label><button id="joinBtn" class="full">Arena betreten</button></form></section>
 <section id="waiting" class="panel waiting" hidden><div class="eyebrow" id="waitLabel">Arena geöffnet</div><h1 id="waitTitle">Es geht gleich los!</h1><div id="waitClock" class="countlarge" hidden></div><p id="waitText" class="muted"></p></section>
 <section id="questionPanel" class="panel" hidden><div class="clockrow"><div><div class="eyebrow" id="questionNumber">Frage 1</div><p class="muted">Erster Tipp zählt</p></div><div id="playerClock" class="clock">00:30</div></div><div class="progress"><div id="bar"></div></div><h2 id="prompt" hidden></h2><img id="questionImage" class="questionimg" alt="Original-Fragenbild der Testrunde" hidden><div id="imageLoading" class="muted" style="padding:18px;text-align:center">Fragenbild wird geladen …</div><div class="choices" id="choices"><button type="button" data-choice="A" aria-pressed="false">A</button><button type="button" data-choice="B" aria-pressed="false">B</button><button type="button" data-choice="C" aria-pressed="false">C</button></div><button hidden type="button" class="full" id="retryAnswer">Speichern fehlgeschlagen – erneut versuchen</button></section>
 <section id="endPanel" class="panel" hidden><div class="eyebrow">Test abgeschlossen</div><h1>Das Ergebnis steht fest!</h1><div id="playerPreis"></div><div id="playerRanking" class="list"></div><p id="tieNote" class="muted"></p><h2 style="margin-top:20px">Lösungen</h2><div id="solutions"></div><button id="again" class="secondary full">Neuem Test beitreten</button></section>
@@ -296,8 +293,8 @@ function startTeamChat(name){
  return stop;
 }
 let stopTeamChat=()=>{};
-function displayAdminLogin(){clearProfiles();clearBoard();stopTeamChat();show('liveStrip',false);show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
-function adminHome(){clearProfiles();clearBoard();$('schedule').value='manual';$('berlin').value='';scheduleMode();show('liveStrip',false);show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
+function displayAdminLogin(){clearBoard();stopTeamChat();show('liveStrip',false);show("login",true);show("adminHome",false);show("room",false);show("adminResults",false);show("leave",false)}
+function adminHome(){clearBoard();$('schedule').value='manual';$('berlin').value='';scheduleMode();show('liveStrip',false);show("login",false);show("adminHome",true);show("room",false);show("adminResults",false);show("leave",true);show("resume",!!storage.get(roomKey))}
 const quizNameKey='fcbquiz3-test-nickname';
 let invitedRoom='', discover=false, checking=false;
 async function findRoom(){
@@ -351,42 +348,10 @@ function renderButtons(){
  $('retryAnswer').disabled=busy||!!submission||countdown()===0;
 }
 function linkFor(code){const url=new URL("https://fcb1986.github.io/fcbquizfieber-demo/FCBQuizFieber_LiveTest.html");url.searchParams.set("code",code);url.searchParams.set("v","7");return url.href}
-function profileLink(raw){
- try{
- const u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
- if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port||! /^(www\.|m\.|mbasic\.)?facebook\.com$/.test(u.hostname))return '';
- let path=u.pathname.replace(/\/$/,'');
- if(path==='/profile.php'){
- const id=u.searchParams.get('id');if(!/^\d{1,30}$/.test(id||''))return '';
- path+='?id='+id
- }else if(!/^\/[a-z0-9.]{3,100}$/i.test(path)||!/[a-z0-9]/i.test(path)||/^\/(login|share|sharer|dialog|groups|events|watch|reel|stories|photo|.*\.php)$/i.test(path))return '';
- return 'https://www.facebook.com'+path
- }catch{return ''}
-}
-async function fbRequest(method,body,auth){
- const headers={apikey:KEY,'Content-Type':'application/json'};
- if(auth)headers.Authorization='Bearer '+auth;
- const res=await fetch(API+'/rest/v1/rpc/quiz3_test_'+method+'_fb',{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(7000)});
- if(!res.ok)throw Error();return res.json()
-}
-let profiles=new Map(), profileRoom='', profileNext=0;
-function clearProfiles(){profiles.clear();profileRoom='';profileNext=0;$('adminRanking').replaceChildren()}
-async function refreshProfiles(){
- const room=state.id,auth=jwt;
- if(profileRoom!==room){clearProfiles();profileRoom=room}
- if(!auth||Date.now()<profileNext)return;
- profileNext=Date.now()+10000;
- try{
- const rows=await fbRequest('read',{p_room:room},auth);
- if(auth!==jwt||room!==profileRoom||room!==state?.id)return;
- profiles=new Map(rows.map(r=>[r.name,profileLink(r.link)]));
- ranking($('adminRanking'),state.totals)
- }catch{}
-}
 function ranking(root,totals){
  root.replaceChildren();if(!totals?.length){const p=document.createElement("p");p.className="muted";p.textContent="Noch keine Mitspieler.";root.append(p);return}
  let prev=null,rank=0;
- totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=(v.rank||rank)+".";const href=isAdmin&&jwt&&root===$('adminRanking')&&profileRoom===state?.id&&profiles.get(v.name);const name=document.createElement(href?'a':'span');name.textContent=v.name;if(href){Object.assign(name,{href,target:'_blank',rel:'noopener noreferrer',title:'Facebook-Profil öffnen'});name.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere;padding-block:8px'}const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
+ totals.forEach((v,i)=>{if(v.points!==prev){rank=i+1;prev=v.points}const row=document.createElement("div");row.className="scoreline";const pos=document.createElement("span");pos.className="rank";pos.textContent=(v.rank||rank)+".";const name=document.createElement("span");name.textContent=v.name;const points=document.createElement("span");points.className="points";points.textContent=v.points+" P.";row.append(pos,name,points);root.append(row)});
 }
 let auditRoom, auditData;
 function drawAudit(){
@@ -487,7 +452,7 @@ function renderAdmin(){
  show("adminClockBox",false);
  show('planning',state.phase==='lobby');show('planned',state.phase==='countdown');
  if(state.phase==='countdown')$('planned').textContent='Anpfiff am '+new Date(state.deadline).toLocaleString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'medium'})+' Uhr (Berlin). Du kannst das Fenster schließen. „Test beenden“ bricht den Start ab.';show("start",state.phase==="lobby");show("stop",!["finished","stopped"].includes(state.phase));show("back",["finished","stopped"].includes(state.phase));
- refreshProfiles();ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
+ ranking($("adminRanking"),state.totals);ceremony($("adminPreis"),state.phase,state.totals);
  drawAudit();
 }
 function drawChoices(){document.querySelectorAll("[data-choice]").forEach(b=>{const sel=(submission?.choice||selected)===b.dataset.choice;b.classList.toggle("selected",sel&&!submission);b.classList.toggle("locked",sel&&!!submission);b.setAttribute("aria-pressed",String(sel))});
@@ -567,16 +532,11 @@ $("back").onclick=()=>{revision++;adminId="";state=null;adminHome()};
 $("copy").onclick=async()=>{if(!state)return;try{await navigator.clipboard.writeText(linkFor(state.code));message("Spielerlink kopiert. Du kannst ihn jetzt verschicken.",true)}catch{message("Bitte den Link über „Spieleransicht öffnen“ kopieren.")}};
 $("joinForm").onsubmit=e=>{e.preventDefault();return run(async()=>{const code=invitedRoom;if(!code)throw Error('Bitte öffne den aktuellen Spielerlink.');const name=$('name').value.trim();
  if(name.length<2)throw Error('Bitte gib mindestens zwei Zeichen für deinen Quiznamen ein.');
- const raw=$('fbProfile').value.trim(),link=profileLink(raw);
- if(raw&&!link)throw Error('Bitte gib einen direkten Facebook-Profillink ein oder lass das Feld leer.');
  let v;try{v=await call('player_join',{code,name})}catch(err){
  if(/code|raum.*(gefunden|abgelaufen)/i.test(err.message))throw Error('Der Beitritt ist geschlossen. Öffne die Test-Arena für die nächste Runde.');
  throw err
  }
- saveQuizName();discover=false;playerToken=v.token;storage.set(playerKey(code),playerToken);try{const url=new URL(location.href);url.searchParams.set("code",code);history.replaceState(null,"",url)}catch{}setState(v);
- $('fbProfile').value='';
- if(link)fbRequest('save',{p_token:v.token,p_link:link}).catch(()=>false).then(ok=>{if(!ok&&playerToken===v.token)message('Du spielst mit. Dein Profillink konnte nicht gespeichert werden.')})
-})};
+ saveQuizName();discover=false;playerToken=v.token;storage.set(playerKey(code),playerToken);try{const url=new URL(location.href);url.searchParams.set("code",code);history.replaceState(null,"",url)}catch{}setState(v)})};
 function sendFirst(){
  if(busy||submission||!selected||state?.phase!=='question'||countdown()<=0)return;
  const q=state.question,choice=selected;
@@ -609,7 +569,3 @@ if(isAdmin)displayAdminLogin();else{
 }
 setInterval(tick,200);setInterval(poll,2600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 </script></body></html>
-
-
-
-
