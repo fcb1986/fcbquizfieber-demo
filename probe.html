@@ -144,7 +144,7 @@ async function enter(action){
  if(!view?.html)throw Error('Studio nicht verfügbar.');
  if(action)await rpc(action);
  if(gen!==epoch||!auth)return;
- runFrame=document.createElement('iframe');runFrame.title='Private Ablaufprobe';runFrame.setAttribute('sandbox','allow-scripts');
+ runFrame=document.createElement('iframe');runFrame.title='Private Ablaufprobe';runFrame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
  runFrame.srcdoc=view.html;el('home').hidden=el('who').hidden=true;el('swap').hidden=false;document.body.append(runFrame)
  }catch(e){if(gen===epoch){
  el('status').textContent=e.name==='Error'?e.message:'Verbindung unterbrochen. Bitte Studio öffnen.';
@@ -182,3 +182,4 @@ form.hidden=true;el('bar').hidden=false;await showHome()
 }catch{if(gen===epoch)endSession('Studio konnte nicht geladen werden. Bitte erneut anmelden.')}
 finally{if(gen===epoch){form[1].value='';form[2].disabled=false}}};
 </script></html>
+
