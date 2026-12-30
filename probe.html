@@ -32,7 +32,7 @@ details p{color:#ffabbc}button:disabled{opacity:.6}
 <button id="plan">Für 20 Uhr einplanen</button></details>
 </div>
 <footer><a id="desk" target="_blank" rel="noopener noreferrer">Quizleitung öffnen ↗</a>
-<a id="manage" target="_blank" rel="noopener noreferrer">Quizverwaltung öffnen ↗</a></footer>
+<a id="manage" target="_blank" rel="noopener noreferrer">Quizverwaltung öffnen ↗</a><div id="community" hidden><a id="groupLink" target="_blank" rel="noopener noreferrer" style="background:#185ac2">Zur Facebook-Gruppe ↗</a></div></footer>
 </section></main>
 <div id="connection" role="status" hidden style="padding:8px;text-align:center;background:#542037">Verbindung unterbrochen. Die Anmeldung wird erneut geprüft.</div>
 <script>
@@ -42,7 +42,7 @@ let runFrame=null,auth=null,epoch=0;
 function resetRun(){
  epoch++;auth=null;runFrame?.remove();runFrame=null;
  el('home').hidden=el('bar').hidden=el('options').hidden=el('swap').hidden=true;
- el('picture').removeAttribute('src');el('desk').removeAttribute('href');el('manage').removeAttribute('href');
+ el('picture').removeAttribute('src');el('desk').removeAttribute('href');el('manage').removeAttribute('href');el('community').hidden=true;el('groupLink').removeAttribute('href');
  el('day').value='';el('planner').open=false;el('who').textContent='Private Probe';el('status').textContent=''
 }
 let refreshKey='',expires=0,due=0,until=0,pending=null,retry=0,wakeTimer;
@@ -118,7 +118,18 @@ async function rpc(args,again=true){
 function busy(value){
  for(const id of ['quick','plan','enter','day'])el(id).disabled=value
 }
+async function loadGroup(gen){
+ try{
+ const r=await fetch(api+'/rest/v1/quiz3_studio_links?kind=eq.group&select=url',{headers:{apikey:key,Authorization:'Bearer '+auth},cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)return;
+ const [row]=await r.json();if(gen!==epoch||!auth||!row)return;
+ const u=new URL(row.url);
+ if(u.origin!=='https://www.facebook.com'||u.username||u.password||!u.pathname.startsWith('/share/g/'))return;
+ el('groupLink').href=u.href;el('community').hidden=false
+ }catch{}
+}
 async function showHome(){
+ if(auth&&el('community').hidden)void loadGroup(epoch);
  const gen=epoch;
  runFrame?.remove();runFrame=null;
  el('swap').hidden=el('options').hidden=true;
@@ -182,4 +193,5 @@ form.hidden=true;el('bar').hidden=false;await showHome()
 }catch{if(gen===epoch)endSession('Studio konnte nicht geladen werden. Bitte erneut anmelden.')}
 finally{if(gen===epoch){form[1].value='';form[2].disabled=false}}};
 </script></html>
+
 
